@@ -37,8 +37,8 @@ aprire le pagine né scaricare i file. Nessuna di queste immagini è nel sito.
 
 ## Immagini generate (in uso nel sito)
 
-Tutte e sei generate con ChatGPT (strumento NON nominato sul sito, per scelta del committente; il sito dichiara solo
-«Immagine illustrativa» e, nel footer, «immagini illustrative generate digitalmente»). Data di generazione: 2026-12-20
+Tutte e sei generate con ChatGPT (strumento NON nominato sul sito, per scelta del committente; il sito non riporta
+né lo strumento né diciture sulle immagini generate, per scelta del committente del 2026-12-20). Data di generazione: 2026-12-20
 (confermare se diversa). Prompt: stile grafite/sabbia/bianco sporco, moto naked generica, nessun logo/testo/targa/volto.
 **Da confermare a cura del committente:** i termini d'uso dello strumento consentono l'uso commerciale degli output.
 
@@ -46,7 +46,7 @@ Tutte e sei generate con ChatGPT (strumento NON nominato sul sito, per scelta de
 |---|---|---|---|
 | `hero` | `public/photos/hero.webp` | 1600×1200 (4:3) | ritaglio a destra dell'originale 16:9 (1672×941) e ingrandimento a 1600×1200 |
 | `hero_mobile` | `public/photos/hero-mobile.webp` | 1080×1350 (4:5) | ridimensionata dall'originale 1122×1402 |
-| `moto_1` | `public/photos/moto-1.webp` | 1200×1500 (4:5) | ridimensionata dall'originale |
+| `moto_1` | `public/photos/moto-1.webp` | 1200×1500 (4:5) | sostituita il 2026-12-20: la prima versione mostrava una moto diversa dalle altre |
 | `moto_2` | `public/photos/moto-2.webp` | 1200×1500 (4:5) | ridimensionata dall'originale |
 | `dettaglio` | `public/photos/dettaglio.webp` | 1200×1500 (4:5) | ridimensionata dall'originale |
 | `consegna` | `public/photos/consegna.webp` | 1200×900 (4:3) | rigenerata in 4:3 nativo (1448×1086), ridimensionata |
@@ -54,7 +54,7 @@ Tutte e sei generate con ChatGPT (strumento NON nominato sul sito, per scelta de
 Storico: una prima prova con Canva «generate-image» (2026-10-22) non è stata usata (solo anteprima 199×149).
 
 Regole per le immagini generate: sono **immagini illustrative**, non fotografie documentarie né ritratti di un modello reale
-o di una via di Milano; non si attribuiscono licenze CC di terzi; didascalia sul sito «Immagine illustrativa»; da verificare
+o di una via di Milano; non si attribuiscono licenze CC di terzi; nessuna dicitura sul sito (scelta del titolare); da verificare
 a cura del committente i termini d'uso commerciale di Canva prima della pubblicazione; controllare che non compaiano loghi,
 testi o dettagli riconducibili a un marchio. Le tre card dei modelli restano **tipografiche** finché non si hanno foto
 corrette (la fedeltà al modello Honda SH / Piaggio Liberty / Kymco Agility non è garantibile con un generatore).

@@ -10,7 +10,6 @@ import { ADVANTAGE_ICONS } from "@/components/AdvantageIcons";
 import { BrandSymbol } from "@/components/brand/BrandSymbol";
 import { btnPrimary } from "@/components/buttons";
 import { contactLinks } from "@/config/business";
-import { isGenerated } from "@/config/images";
 import { ADVANTAGES, AREA, FAQ, HERO, RESPONSE_TIME, STEPS, TRANSPARENCY, WHO_BUYS } from "@/config/home-content";
 
 const PROCESS_ICONS = [ProcessTell, ProcessProposal, ProcessDeal];
@@ -52,9 +51,6 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
-              )}
-              {heroPhoto && (isGenerated("hero") || isGenerated("hero_mobile")) && (
-                <figcaption className="mt-2 px-4 text-xs font-semibold text-concrete md:px-0">Immagine illustrativa</figcaption>
               )}
             </figure>
 
