@@ -87,3 +87,15 @@ describe("casella privacy nel modulo", () => {
     assert.equal(leadSubmissionSchema.safeParse({ ...base, contact: { ...base.contact, privacyConsent: true } }).success, true);
   });
 });
+
+describe("informativa: conservazione delle foto", () => {
+  test("indica il termine di conservazione delle foto, preso dalla stessa costante usata dalla pulizia automatica", () => {
+    const page = read("src/app/privacy/page.tsx");
+    assert.match(page, /PHOTO_RETENTION_DAYS/);
+    assert.match(page, /Fotografie<\/strong>: le conserviamo al massimo/);
+    const limits = read("src/modules/photos/limits.ts");
+    assert.match(limits, /PHOTO_RETENTION_DAYS = \d+/);
+    // il termine per i dati e la trattativa resta aperto (decisione da prendere con il consulente), quello delle foto no
+    assert.match(page, /cancelliamo i dati e la trattativa non è ancora stato fissato/);
+  });
+});

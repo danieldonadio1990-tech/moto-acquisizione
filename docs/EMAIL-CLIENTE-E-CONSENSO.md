@@ -74,6 +74,6 @@ approvato servirà: (1) fissarlo in codice/documentazione, (2) aggiungere uno sc
   e in quel caso `apply` applicherebbe anche la 0006 (che parte comunque all'avvio del sito).
 
 ## Informativa privacy
-Aggiornata a `draft-5` (resta bozza: indicizzazione spenta): email di conferma, consenso marketing facoltativo e revoca, registrazione della scelta,
+Aggiornata a `draft-5`, poi `draft-6` con la conservazione delle foto (resta bozza: indicizzazione spenta): email di conferma, consenso marketing facoltativo e revoca, registrazione della scelta,
 Resend come fornitore anche dell'email di conferma, conservazione del registro. **Da verificare con il consulente:** termine di conservazione dopo la revoca
 e base giuridica della conferma di ricezione.
