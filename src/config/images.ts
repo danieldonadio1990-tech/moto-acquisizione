@@ -29,8 +29,8 @@ export type SiteImage = {
   height: number;
   credit?: PhotoCredit;
   /**
-   * true per un'immagine generata (non una fotografia): niente credito CC di terzi, ma il sito la dichiara
-   * «Immagine illustrativa» e il footer indica che è generata. Mai per rappresentare un modello specifico.
+   * true per un'immagine generata (non una fotografia): niente credito CC di terzi. Per scelta del titolare il sito non
+   * riporta diciture sulle immagini generate. Mai per rappresentare un modello specifico.
    */
   generated?: boolean;
 };
@@ -51,7 +51,7 @@ export const IMAGES = {
 
 export type ImageKey = keyof typeof IMAGES;
 
-/** true se l'immagine è generata (da dichiarare come «Immagine illustrativa»). */
+/** true se l'immagine è generata (registrata nel codice; il sito non mostra diciture). */
 export const isGenerated = (id: ImageKey): boolean => Boolean((IMAGES[id] as SiteImage).generated);
 
 /** true se almeno un'immagine in uso è generata (per la nota nel footer). */

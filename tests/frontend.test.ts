@@ -155,7 +155,10 @@ test("home: posizionamento di acquisto diretto, CTA e sezioni previste, senza pr
   assert.doesNotMatch(code, /\bgratis|gratuit|garantit|in giornata|pagamento immediato|ritiro gratuito|recension|testimonianz|clienti soddisfatti|\d+ moto acquistate/i);
   // le informazioni non confermate restano nascoste (answer: null) e non finiscono in pagina
   const hidden = TRANSPARENCY.filter((t) => t.answer === null).map((t) => t.q);
-  assert.deepEqual(hidden, ["Come formuliamo la proposta", "Pagamento", "Passaggio di proprietà"]);
+  assert.deepEqual(hidden, []);
+  assert.match(home, /verifichiamo le condizioni della moto dal vivo prima di confermare/);
+  assert.match(home, /bonifico bancario, al momento del passaggio di proprietà/);
+  assert.match(home, /pratica di passaggio di proprietà e delle relative spese ci occupiamo noi/);
   assert.match(home, /answer !== null/);
 });
 
