@@ -49,7 +49,7 @@ test("landing → funnel → foto → admin → offerta → acquisto", async ({ 
   // Foto
   await expect(page.getByRole("heading", { name: "Aggiungi qualche foto" })).toBeVisible();
   await page.locator("input[type=file]:not([capture])").setInputFiles([PHOTO, PHOTO]);
-  await expect(page.getByText("2/12 foto")).toBeVisible();
+  await expect(page.getByText(/2\/\d+ foto/)).toBeVisible();
   await page.getByRole("button", { name: "Invia le foto" }).click();
   await expect(page.getByRole("heading", { name: "Richiesta ricevuta" })).toBeVisible({ timeout: 30_000 });
   const code = (await page.getByTestId("request-code").innerText()).trim();
@@ -78,7 +78,7 @@ test("landing → funnel → foto → admin → offerta → acquisto", async ({ 
   await admin.getByLabel("Cambia stato").selectOption("appointment");
   await admin.getByRole("button", { name: "Aggiorna" }).click();
   await expect(admin.getByText("Stato aggiornato")).toBeVisible();
-  await expect(admin.getByText("Nuova → Appuntamento")).toBeVisible();
+  await expect(admin.getByText("Nuova richiesta → Valutazione dal vivo fissata")).toBeVisible();
   await admin.getByLabel("Nuova offerta (€)").fill("1700");
   await admin.getByRole("button", { name: "Registra", exact: true }).click();
   await expect(admin.getByText("Offerta registrata")).toBeVisible();

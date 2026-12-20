@@ -10,10 +10,10 @@ declare
   r record;
 begin
   if (select rolsuper or rolcreaterole or rolcreatedb or rolreplication or rolbypassrls from pg_roles where rolname = current_user) then
-    problems := problems || 'il ruolo ha privilegi di amministrazione (superuser/createrole/createdb/replication/bypassrls)';
+    problems := problems || 'il ruolo ha privilegi di amministrazione (superuser/createrole/createdb/replication/bypassrls)'::text;
   end if;
   if to_regnamespace('drizzle') is null then
-    problems := problems || 'schema drizzle assente (migrazioni non ancora applicate?)';
+    problems := problems || 'schema drizzle assente (migrazioni non ancora applicate?)'::text;
   end if;
 
   for r in select nspname from pg_namespace where nspname in ('public', 'drizzle') loop
@@ -49,7 +49,7 @@ begin
   end loop;
 
   if has_database_privilege(current_user, current_database(), 'CREATE') then
-    problems := problems || 'ha CREATE sul database (non serve)';
+    problems := problems || 'ha CREATE sul database (non serve)'::text;
   end if;
 
   if array_length(problems, 1) > 0 then

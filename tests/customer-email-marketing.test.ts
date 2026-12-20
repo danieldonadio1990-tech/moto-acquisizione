@@ -485,7 +485,7 @@ describe("6. Modulo, homepage e informativa", () => {
     assert.match(page, /revoc/i);
     assert.match(page, /facoltativ/i);
     const biz = await import("@/config/business");
-    assert.equal(biz.PRIVACY_POLICY_VERSION, "draft-5");
+    assert.match(biz.PRIVACY_POLICY_VERSION, /^draft-\d+$/); // resta bozza: indicizzazione spenta
     assert.equal(biz.PRIVACY_POLICY_IS_DRAFT, true);
     const seo = await import("@/config/seo");
     assert.equal(seo.indexingEnabled(), false);

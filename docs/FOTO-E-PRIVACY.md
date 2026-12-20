@@ -49,7 +49,7 @@ Dati forniti e confermati dal titolare (in `src/config/business.ts`): Donadio Lu
 Via F.lli Bronzetti 8, 20129 Milano (MI), partita IVA 13723400969, PEC lucadonadio4@pec.it, email per la privacy compriamo.moto.support@gmail.com; attività: commercio al dettaglio
 online di motocicli e ciclomotori per corrispondenza; sito gestito direttamente.
 
-L'informativa **resta una bozza** (`PRIVACY_POLICY_VERSION = "draft-5"`: il sito resta non indicizzabile dai motori di ricerca finché è una bozza) perché mancano questi punti, che
+L'informativa **resta una bozza** (`PRIVACY_POLICY_VERSION = "draft-6"`: il sito resta non indicizzabile dai motori di ricerca finché è una bozza) perché mancano questi punti, che
 il testo pubblico non dichiara:
 1. **Conservazione**: per le **fotografie** il codice applica ora un termine fisso di 15 giorni dal caricamento (occultamento automatico sempre attivo; cancellazione fisica solo se il workflow di pulizia è configurato e abilitato — vedi sezione «Conservazione e cancellazione automatica delle foto» sopra). Per il resto dei dati della richiesta (contatti, dati della moto, trattativa) **nessun periodo è stato deliberato dal titolare**: la cancellazione resta solo manuale, con `npm run privacy:erase`. Il testo pubblico va aggiornato per distinguere le due situazioni, non trattandole come un'unica assenza di termine.
 2. **Trasferimenti fuori dallo Spazio economico europeo e garanzie** per Netlify, Neon, Supabase, Resend e Gmail: non verificati.

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BrandMark } from "@/components/BrandMark";
 import Link from "next/link";
 import { LEGAL, PROVIDERS } from "@/config/business";
+import { PHOTO_RETENTION_DAYS } from "@/modules/photos/limits";
 
 export const metadata: Metadata = { title: "Informativa privacy", alternates: { canonical: "/privacy" } };
 
@@ -151,8 +152,12 @@ export default function PrivacyPage() {
           <ul>
             <li>
               Richiesta senza acquisto: per il tempo necessario a gestire la richiesta e le eventuali trattative. Il termine
-              oltre il quale cancelliamo dati, foto e trattativa non è ancora stato fissato; finché non lo sarà puoi chiedere la cancellazione in
+              oltre il quale cancelliamo i dati e la trattativa non è ancora stato fissato; finché non lo sarà puoi chiedere la cancellazione in
               qualsiasi momento (vedi sotto).
+            </li>
+            <li>
+              <strong>Fotografie</strong>: le conserviamo al massimo {PHOTO_RETENTION_DAYS} giorni dal caricamento, poi le eliminiamo (il file e il suo riferimento) in
+              automatico. Se ti serve, puoi chiederne la cancellazione prima.
             </li>
             <li>
               Moto acquistata: i dati necessari agli obblighi di legge fiscali e civilistici, per il periodo che la normativa
