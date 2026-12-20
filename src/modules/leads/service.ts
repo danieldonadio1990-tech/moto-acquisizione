@@ -16,11 +16,12 @@ import { canonicalBrand, getModel, OTHER_MODEL_ID } from "@/modules/catalog";
 import { matchBuyBox } from "@/modules/buybox/match";
 import { recordEvent } from "@/modules/analytics/server";
 import { getPhotoStorage } from "@/modules/photos/storage";
+import { isPhotoExpired } from "@/modules/photos/retention";
 import { PRIVACY_POLICY_VERSION } from "@/config/business";
 import { recordFormChoice } from "@/modules/marketing/consent";
 import { serverConfig } from "@/config/env";
 import type { LeadSubmission } from "./validation";
-import { CLOSED_STATUSES, type LeadStatus } from "./statuses";
+import { CLOSED_STATUSES, isSelectableStatus, type LeadStatus } from "./statuses";
 
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export const PHOTO_TOKEN_TTL_MS = 48 * 60 * 60 * 1000;
@@ -269,7 +270,7 @@ export async function getLeadDetail(id: string) {
     .where(eq(leads.id, id));
   if (!row) return null;
 
-  const [photos, history, leadOffers, rules] = await Promise.all([
+  const [photosAll, history, leadOffers, rules] = await Promise.all([
     db.select().from(leadPhotos).where(eq(leadPhotos.leadId, id)).orderBy(asc(leadPhotos.createdAt)),
     db
       .select()
@@ -302,13 +303,16 @@ export async function getLeadDetail(id: string) {
   for (const k of ["photoUploadTokenHash", "photoUploadTokenExpiresAt", "submissionId"] as const) {
     delete (lead as Partial<typeof row.lead>)[k];
   }
+  // foto scadute (oltre PHOTO_RETENTION_DAYS dal caricamento): nascoste subito, anche prima che il job di
+  // pulizia pianificato le cancelli fisicamente dallo storage
+  const photos = photosAll.filter((p) => !isPhotoExpired(p.createdAt));
   return { lead, customer: row.customer, motorcycle: row.motorcycle, photos, history, offers: leadOffers, buyBox };
 }
 
 export async function getPhotoForAdmin(photoId: string) {
   const db = await getDb();
   const [p] = await db.select().from(leadPhotos).where(eq(leadPhotos.id, photoId));
-  if (!p) return null;
+  if (!p || isPhotoExpired(p.createdAt)) return null;
   const data = await getPhotoStorage().get(p.storageKey);
   return data ? { data, mimeType: p.mimeType } : null;
 }
@@ -336,6 +340,7 @@ export async function changeStatus(leadId: string, to: LeadStatus, by: string) {
   if (to === "purchased") {
     throw new BusinessRuleError("Per segnare l'acquisto usa 'Registra acquisto' con il prezzo pagato");
   }
+  if (!isSelectableStatus(to)) throw new BusinessRuleError("Questo stato appartiene al flusso precedente e non si può più impostare");
   const db = await getDb();
   await db.transaction(async (tx) => {
     const lead = await lockLead(tx, leadId);
@@ -356,13 +361,18 @@ export async function updateNotes(leadId: string, notes: string) {
   if (res.length === 0) throw new BusinessRuleError("Lead non trovato");
 }
 
-/** Nuova offerta: lo stato passa a "Offerta fatta" (se non c'è già un'offerta accettata). */
-/** Come addOffer, dentro una transazione già aperta (la richiesta deve essere già bloccata da chi chiama). */
+/**
+ * Nuova offerta registrata (a mano o confermata dal motore automatico): lo stato passa a «Offerta preparata», cioè importo
+ * definito internamente ma NON ancora comunicato al cliente (se non c'è già un'offerta accettata). «Offerta inviata» e
+ * «In attesa di risposta» li imposta solo l'amministratore, dal modulo Stato, quando la proposta è stata davvero comunicata.
+ * Unico punto in cui un'offerta cambia lo stato della richiesta: lo usano addOffer e confirmOffer del motore.
+ * Come addOffer, dentro una transazione già aperta (la richiesta deve essere già bloccata da chi chiama).
+ */
 export async function addOfferInTx(tx: Tx, leadId: string, amount: number, by: string) {
   const lead = await lockLead(tx, leadId);
   if (lead.status === "purchased") throw new BusinessRuleError("La moto risulta già acquistata");
   await tx.insert(offers).values({ leadId, amount, createdBy: by });
-  if (lead.status !== "accepted") await setStatusTx(tx, leadId, lead.status, "offer_made", by);
+  if (lead.status !== "accepted") await setStatusTx(tx, leadId, lead.status, "offer_prepared", by);
 }
 
 export async function addOffer(leadId: string, amount: number, by: string) {

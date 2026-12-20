@@ -408,7 +408,7 @@ describe("4. Consenso marketing: nessuna comunicazione senza consenso", () => {
 
 describe("5. Migrazione 0006 (additiva) e schema", () => {
   const SQL = readFileSync("drizzle/0006_email_cliente_consenso_marketing.sql", "utf8");
-  const journal = JSON.parse(readFileSync("drizzle/meta/_journal.json", "utf8")) as { entries: { idx: number; tag: string }[] };
+  const journal = JSON.parse(readFileSync("drizzle/meta/_journal.json", "utf8")) as { entries: { idx: number; tag: string; when: number }[] };
 
   test("la prova minima è una tabella senza chiavi esterne: nessun collegamento alla richiesta", () => {
     assert.match(SQL, /CREATE TABLE "marketing_consent_evidence"/);
@@ -430,10 +430,12 @@ describe("5. Migrazione 0006 (additiva) e schema", () => {
     assert.ok(SQL.indexOf("UPDATE") < SQL.indexOf("leads_customer_email_status_valid"));
   });
 
-  test("il registro delle migrazioni la elenca per ultima, dopo la 0005", () => {
-    const last = journal.entries.at(-1)!;
-    assert.equal(last.tag, "0006_email_cliente_consenso_marketing");
-    assert.equal(journal.entries[last.idx - 1].tag, "0005_valuation_engine");
+  test("il registro delle migrazioni elenca la 0006 subito dopo la 0005 (con una data successiva), prima delle migrazioni seguenti", () => {
+    const i = journal.entries.findIndex((e) => e.tag === "0006_email_cliente_consenso_marketing");
+    assert.ok(i > 0);
+    assert.equal(journal.entries[i - 1].tag, "0005_valuation_engine");
+    assert.ok(journal.entries[i].when > journal.entries[i - 1].when);
+    if (journal.entries[i + 1]) assert.ok(journal.entries[i + 1].when > journal.entries[i].when);
   });
 
   test("le nuove richieste partono da «pending» e il database accetta solo stati validi", async () => {
