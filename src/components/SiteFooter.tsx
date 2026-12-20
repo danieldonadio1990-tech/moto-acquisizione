@@ -54,6 +54,9 @@ export function SiteFooter() {
             Vendi la tua moto
           
        </Link>
+          <Link href="/chi-siamo" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+            Chi siamo
+          </Link>
           <Link href="/privacy" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
             Informativa privacy
           
