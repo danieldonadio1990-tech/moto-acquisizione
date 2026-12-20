@@ -45,7 +45,7 @@ export const TRANSPARENCY: { q: string; answer: string | null }[] = [
   { q: "Chi acquista la moto", answer: "Compriamo Moto, direttamente da te. Non c'è nessun intermediario tra te e chi acquista." },
   { q: "Come ti ricontattiamo", answer: `Dopo aver ricevuto la richiesta ti ricontattiamo ai recapiti che indichi, entro ${RESPONSE_TIME}.` },
   { q: "Consegna e ritiro", answer: "Se raggiungiamo un accordo, definiamo insieme dove e come effettuare la consegna della moto." },
-  { q: "Come formuliamo la proposta", answer: null },
+  { q: "Come formuliamo la proposta", answer: "Partiamo dai dati e dalle foto che ci invii, poi verifichiamo le condizioni della moto dal vivo prima di confermare l'importo." },
   { q: "Pagamento", answer: "Il pagamento avviene con bonifico bancario, al momento del passaggio di proprietà." },
   { q: "Passaggio di proprietà", answer: "Della pratica di passaggio di proprietà e delle relative spese ci occupiamo noi." },
 ];
