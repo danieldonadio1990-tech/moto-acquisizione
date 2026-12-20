@@ -159,9 +159,10 @@ test("home: posizionamento di acquisto diretto, CTA e sezioni previste, senza pr
   assert.match(home, /answer !== null/);
 });
 
-test("immagini: nessuna illustrazione o immagine sintetica; foto solo se vere, esistenti e con credito", () => {
+test("immagini: nessuna illustrazione disegnata; i file indicati esistono e le immagini generate sono dichiarate", () => {
   const cfg = readFileSync("src/config/images.ts", "utf8");
-  assert.match(cfg, /src: null/);
+  // ogni slot con src è una foto con credito oppure un'immagine generata dichiarata
+  for (const m of cfg.matchAll(/\b(\w+):\s*\{([^}]*src:\s*"[^"]+"[^}]*)\}/g)) assert.match(m[2], /generated:\s*true|credit:/, `${m[1]}: né credito né dichiarazione`);
   for (const m of cfg.matchAll(/src:\s*"([^"]+)"/g)) assert.ok(statSync(path.join("public", m[1])).isFile(), `manca ${m[1]}`);
   assert.throws(() => statSync("src/components/illustrations.tsx"), "le illustrazioni degli scooter non devono più esistere");
   const offenders = sources("src").filter((f) => /UrbanScene|<Scooter|illustrations/.test(readFileSync(f, "utf8")));
@@ -181,10 +182,14 @@ test("immagini: una hero generata richiede file ad alta risoluzione, flag genera
     assert.ok(Number(hero.match(/width:\s*(\d+)/)![1]) >= 1600);
     assert.doesNotMatch(hero, /Milano/, "l'alt di un'immagine generata non deve citare un luogo reale");
   }
-  // i modelli specifici non usano mai immagini generate
-  for (const id of ["moto_1", "moto_2", "consegna", "dettaglio"]) {
+  // le altre immagini in uso sono generate: vanno dichiarate «illustrative» (se un giorno diventano foto vere, aggiornare questo test)
+  for (const id of ["hero_mobile", "moto_1", "moto_2", "consegna", "dettaglio"]) {
     const line = cfg.match(new RegExp(`${id}:\\s*\\{([^}]*)\\}`))![1];
-    assert.doesNotMatch(line, /generated:\s*true/, id);
+    const s = line.match(/src:\s*"([^"]+)"/);
+    if (!s) continue;
+    assert.ok(statSync(path.join("public", s[1])).size > 30_000, `${id}: file troppo piccolo`);
+    assert.match(line, /generated:\s*true/, `${id}: immagine generata da dichiarare`);
+    assert.doesNotMatch(line, /Milano/, id);
   }
 });
 
