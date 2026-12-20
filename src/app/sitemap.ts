@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: new URL("/", base).toString(), changeFrequency: "monthly", priority: 1 },
     { url: new URL("/chi-siamo", base).toString(), changeFrequency: "yearly", priority: 0.3 },
+    { url: new URL("/termini", base).toString(), changeFrequency: "yearly", priority: 0.2 },
+    { url: new URL("/cookie", base).toString(), changeFrequency: "yearly", priority: 0.2 },
     { url: new URL("/privacy", base).toString(), changeFrequency: "yearly", priority: 0.2 },
   ];
 }
