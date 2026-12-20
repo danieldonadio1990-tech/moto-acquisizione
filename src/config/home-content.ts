@@ -46,8 +46,8 @@ export const TRANSPARENCY: { q: string; answer: string | null }[] = [
   { q: "Come ti ricontattiamo", answer: `Dopo aver ricevuto la richiesta ti ricontattiamo ai recapiti che indichi, entro ${RESPONSE_TIME}.` },
   { q: "Consegna e ritiro", answer: "Se raggiungiamo un accordo, definiamo insieme dove e come effettuare la consegna della moto." },
   { q: "Come formuliamo la proposta", answer: null },
-  { q: "Pagamento", answer: null },
-  { q: "Passaggio di proprietà", answer: null },
+  { q: "Pagamento", answer: "Il pagamento avviene con bonifico bancario, al momento del passaggio di proprietà." },
+  { q: "Passaggio di proprietà", answer: "Della pratica di passaggio di proprietà e delle relative spese ci occupiamo noi." },
 ];
 
 export const FAQ = [
