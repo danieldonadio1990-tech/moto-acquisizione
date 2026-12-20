@@ -38,9 +38,9 @@ aprire le pagine né scaricare i file. Nessuna di queste immagini è nel sito.
 ## Immagini generate (in uso nel sito)
 
 Tutte e sei generate con ChatGPT (strumento NON nominato sul sito, per scelta del committente; il sito non riporta
-né lo strumento né diciture sulle immagini generate, per scelta del committente del 2026-12-20). Data di generazione: 2026-12-20
-(confermare se diversa). Prompt: stile grafite/sabbia/bianco sporco, moto naked generica, nessun logo/testo/targa/volto.
-**Da confermare a cura del committente:** i termini d'uso dello strumento consentono l'uso commerciale degli output.
+né lo strumento né diciture sulle immagini generate, per scelta del committente del 2026-12-20). Data di generazione: 2026-12-20.
+Prompt: stile grafite/sabbia/bianco sporco, moto naked generica, nessun logo/testo/targa/volto.
+Uso commerciale degli output: **confermato dal committente il 2026-12-20** (i termini dello strumento lo consentono).
 
 | Chiave | File | Formato | Note |
 |---|---|---|---|
