@@ -11,7 +11,7 @@ Da compilare per **ogni** fotografia pubblicata. Una foto senza riga completa in
 | `consegna` | — | — | — | — | — | — | — |
 | `dettaglio` | — | — | — | — | — | — | — |
 
-**Stato attuale: nessuna fotografia in uso.** Vedi `docs/IMMAGINI-DA-FORNIRE.md`.
+**Stato attuale: nessuna fotografia vera in uso; sei immagini generate (vedi sezione sotto).** Vedi `docs/IMMAGINI-DA-FORNIRE.md`.
 
 ## Candidate in verifica (NESSUNA ancora utilizzabile)
 Fonti indicate dal committente. **La licenza non è stata verificata sulla pagina originale**: dall'ambiente di sviluppo
@@ -35,11 +35,23 @@ aprire le pagine né scaricare i file. Nessuna di queste immagini è nel sito.
 4. Nessuna persona riconoscibile né targa leggibile senza liberatoria.
 
 
-## Immagini generate (nessuna ancora nel sito)
+## Immagini generate (in uso nel sito)
 
-| Chiave | Strumento | Data | Stato |
+Tutte e sei generate con ChatGPT (strumento NON nominato sul sito, per scelta del committente; il sito dichiara solo
+«Immagine illustrativa» e, nel footer, «immagini illustrative generate digitalmente»). Data di generazione: 2026-12-20
+(confermare se diversa). Prompt: stile grafite/sabbia/bianco sporco, moto naked generica, nessun logo/testo/targa/volto.
+**Da confermare a cura del committente:** i termini d'uso dello strumento consentono l'uso commerciale degli output.
+
+| Chiave | File | Formato | Note |
 |---|---|---|---|
-| `hero` | Canva «generate-image» (connettore), formato 4:3, prompt: scooter urbano generico grigio scuro, strada italiana con case ocra e acciottolato, luce naturale, nessun logo/testo/targa/persona | 2026-10-22 | **non integrata**: dall'ambiente è disponibile solo un'anteprima di 199 x 149 px, inutilizzabile per una hero da 1600 x 1200. Originale su Canva (media `MAHYutABNEE`): https://www.canva.com/M/MAHYutABNEE |
+| `hero` | `public/photos/hero.webp` | 1600×1200 (4:3) | ritaglio a destra dell'originale 16:9 (1672×941) e ingrandimento a 1600×1200 |
+| `hero_mobile` | `public/photos/hero-mobile.webp` | 1080×1350 (4:5) | ridimensionata dall'originale 1122×1402 |
+| `moto_1` | `public/photos/moto-1.webp` | 1200×1500 (4:5) | ridimensionata dall'originale |
+| `moto_2` | `public/photos/moto-2.webp` | 1200×1500 (4:5) | ridimensionata dall'originale |
+| `dettaglio` | `public/photos/dettaglio.webp` | 1200×1500 (4:5) | ridimensionata dall'originale |
+| `consegna` | `public/photos/consegna.webp` | 1200×900 (4:3) | rigenerata in 4:3 nativo (1448×1086), ridimensionata |
+
+Storico: una prima prova con Canva «generate-image» (2026-10-22) non è stata usata (solo anteprima 199×149).
 
 Regole per le immagini generate: sono **immagini illustrative**, non fotografie documentarie né ritratti di un modello reale
 o di una via di Milano; non si attribuiscono licenze CC di terzi; didascalia sul sito «Immagine illustrativa»; da verificare

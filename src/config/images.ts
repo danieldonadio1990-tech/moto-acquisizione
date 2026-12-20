@@ -37,16 +37,16 @@ export type SiteImage = {
 
 export const IMAGES = {
   /** Hero desktop/tablet: grande fotografia della moto a destra del testo, cornice 4:3. Moto intera, luce naturale. 1600 x 1200 px. */
-  hero: { src: null, alt: "Moto in una strada di città, ripresa di lato con luce naturale", width: 1600, height: 1200, focal: "50% 60%" },
+  hero: { src: "/photos/hero.webp", alt: "Moto naked grafite parcheggiata davanti a un palazzo in pietra chiara, ripresa di tre quarti con luce naturale", width: 1600, height: 1200, focal: "50% 60%", generated: true },
   /** Hero smartphone (verticale, 4:5): la moto al centro, spazio libero in basso. 1080 x 1350 px. Se manca si usa `hero` ritagliata. */
-  hero_mobile: { src: null, alt: "Moto in una strada di città, ripresa di lato con luce naturale", width: 1080, height: 1350, focal: "50% 60%" },
+  hero_mobile: { src: "/photos/hero-mobile.webp", alt: "Moto naked grafite parcheggiata davanti a un palazzo in pietra chiara, ripresa di tre quarti con luce naturale", width: 1080, height: 1350, focal: "50% 60%", generated: true },
   /** Fotografie editoriali di motociclette, verticali (4:5): moto intera o di tre quarti. 1200 x 1500 px. */
-  moto_1: { src: null, alt: "Motocicletta ripresa di tre quarti", width: 1200, height: 1500, focal: "50% 55%" },
-  moto_2: { src: null, alt: "Motocicletta ripresa di lato", width: 1200, height: 1500, focal: "50% 55%" },
+  moto_1: { src: "/photos/moto-1.webp", alt: "Motocicletta ripresa di tre quarti", width: 1200, height: 1500, focal: "50% 55%", generated: true },
+  moto_2: { src: "/photos/moto-2.webp", alt: "Motocicletta ripresa di lato", width: 1200, height: 1500, focal: "50% 55%", generated: true },
   /** Consegna della moto: due persone vicino a una moto (volti non riconoscibili o con liberatoria). 1200 x 900 px (4:3). */
-  consegna: { src: null, alt: "Consegna di una moto tra due persone", width: 1200, height: 900 },
+  consegna: { src: "/photos/consegna.webp", alt: "Consegna delle chiavi di una moto tra due persone, davanti alla moto", width: 1200, height: 900, generated: true },
   /** Dettaglio meccanico (motore, cerchio, manubrio), verticale (4:5). 1200 x 1500 px. */
-  dettaglio: { src: null, alt: "Dettaglio meccanico di una motocicletta", width: 1200, height: 1500, focal: "50% 50%" },
+  dettaglio: { src: "/photos/dettaglio.webp", alt: "Dettaglio meccanico di una motocicletta", width: 1200, height: 1500, focal: "50% 50%", generated: true },
 } as const satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof IMAGES;
