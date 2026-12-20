@@ -61,6 +61,12 @@ export function SiteFooter() {
             Informativa privacy
           
        </Link>
+          <Link href="/termini" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+            Termini e condizioni
+          </Link>
+          <Link href="/cookie" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+            Cookie
+          </Link>
         </nav>
       </div>
       {credits.length > 0 && (
