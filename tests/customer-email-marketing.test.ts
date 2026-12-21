@@ -641,25 +641,21 @@ describe("7. Cancellazione: prova minima pseudonimizzata del consenso", () => {
     }
   });
 
-  test("NESSUNA cancellazione automatica della prova: periodo di conservazione ancora da definire (decisione aperta, documentata)", () => {
-    const files = [
-      "src/modules/marketing/evidence.ts",
-      "src/modules/marketing/consent.ts",
-      "src/modules/privacy/erasure.ts",
-    ].map((f) => readFileSync(f, "utf8")).join("\n");
-    assert.doesNotMatch(files.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, ""), /retain_?until|retention|purge|expires?_?at|delete\(marketingConsentEvidence\)/i);
-    const docs = readFileSync("docs/EMAIL-CLIENTE-E-CONSENSO.md", "utf8");
-    assert.match(docs, /DECISIONE APERTA/);
-    assert.match(docs, /nessuna\s+cancellazione\s+automatica/i);
-    assert.doesNotMatch(docs + readFileSync("src/app/privacy/page.tsx", "utf8"), /\b(5|10|cinque|dieci) anni\b/i);
+  test("la prova minima si cancella in automatico dopo 5 anni: periodo in una costante usata dall'informativa e dalla pulizia", () => {
+    const periods = readFileSync("src/modules/privacy/retention-periods.ts", "utf8");
+    assert.match(periods, /CONSENT_EVIDENCE_RETENTION_YEARS = 5/);
+    assert.match(readFileSync("src/modules/privacy/retention.ts", "utf8"), /delete\(marketingConsentEvidence\)/);
+    assert.match(readFileSync("src/app/privacy/page.tsx", "utf8"), /CONSENT_EVIDENCE_RETENTION_YEARS/);
+    assert.match(readFileSync("docs/EMAIL-CLIENTE-E-CONSENSO.md", "utf8"), /5 anni/);
   });
 
-  test("informativa: spiega la prova minima pseudonimizzata (non anonima), senza indicare un periodo", () => {
+  test("informativa: spiega la prova minima pseudonimizzata (non anonima) e il periodo di conservazione", () => {
     const page = readFileSync("src/app/privacy/page.tsx", "utf8");
     assert.match(page, /prova minima/i);
     assert.match(page, /pseudonimizzat/i);
     assert.match(page, /non (è|sono) (un dato )?anonim/i);
-    assert.match(page, /periodo[\s\S]{0,200}(da definire|non è ancora stato fissato|non abbiamo ancora fissato)/i);
+    assert.match(page, /CONSENT_EVIDENCE_RETENTION_YEARS/);
+    assert.doesNotMatch(page, /da definire|non è ancora stato fissato/i);
     assert.doesNotMatch(page, /dati anonimi|resta anonim/i);
   });
 });

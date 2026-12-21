@@ -3,6 +3,7 @@ import { BrandMark } from "@/components/BrandMark";
 import Link from "next/link";
 import { LEGAL, PROVIDERS } from "@/config/business";
 import { PHOTO_RETENTION_DAYS } from "@/modules/photos/limits";
+import { CONSENT_EVIDENCE_RETENTION_YEARS, LEAD_RETENTION_MONTHS, PURCHASED_RETENTION_YEARS } from "@/modules/privacy/retention-periods";
 
 export const metadata: Metadata = { title: "Informativa privacy", alternates: { canonical: "/privacy" } };
 
@@ -151,25 +152,24 @@ export default function PrivacyPage() {
           <h2>Per quanto tempo li conserviamo</h2>
           <ul>
             <li>
-              Richiesta senza acquisto: per il tempo necessario a gestire la richiesta e le eventuali trattative. Il termine
-              oltre il quale cancelliamo i dati e la trattativa non è ancora stato fissato; finché non lo sarà puoi chiedere la cancellazione in
-              qualsiasi momento (vedi sotto).
+              Richiesta senza acquisto: la cancelliamo in automatico (dati di contatto, dati della moto, foto e trattativa) dopo {LEAD_RETENTION_MONTHS} mesi
+              dall&apos;ultima attività sulla richiesta. Puoi chiederne la cancellazione prima, in qualsiasi momento (vedi sotto).
             </li>
             <li>
               <strong>Fotografie</strong>: le conserviamo al massimo {PHOTO_RETENTION_DAYS} giorni dal caricamento, poi le eliminiamo (il file e il suo riferimento) in
               automatico. Se ti serve, puoi chiederne la cancellazione prima.
             </li>
             <li>
-              Moto acquistata: i dati necessari agli obblighi di legge fiscali e civilistici, per il periodo che la normativa
-              prevede; le foto non necessarie possono essere cancellate prima.
+              Moto acquistata: i dati necessari agli obblighi fiscali e civilistici per {PURCHASED_RETENTION_YEARS} anni dalla data dell&apos;acquisto, poi li cancelliamo
+              in automatico; le foto non necessarie si cancellano prima.
             </li>
             <li>
               Consenso marketing: la registrazione della scelta (data, versione del testo, stato) resta collegata alla tua richiesta finché la conserviamo.
               Se chiedi la cancellazione della richiesta, la cancelliamo ma <strong>conserviamo una prova minima pseudonimizzata</strong> del consenso o della revoca:
               solo lo stato, la versione del testo, l&apos;origine, la data e un codice irreversibile (HMAC) del tuo indirizzo email, senza nome, telefono, email in chiaro né
               collegamento alla richiesta. Serve a dimostrare, se necessario, che il consenso c&apos;era o che la revoca è stata rispettata, e a non reinserirti in elenchi
-              promozionali se hai revocato. <strong>Non è un dato anonimo</strong>: chi dispone della chiave può verificare se un indirizzo noto vi compare. Il periodo di
-              conservazione di questa prova non è ancora stato fissato (da definire): finché non lo sarà non la cancelliamo in automatico; puoi comunque scriverci per esercitare i tuoi diritti.
+              promozionali se hai revocato. <strong>Non è un dato anonimo</strong>: chi dispone della chiave può verificare se un indirizzo noto vi compare. La conserviamo
+              per {CONSENT_EVIDENCE_RETENTION_YEARS} anni dalla registrazione (tempo utile per far valere o difendere un diritto) e poi la cancelliamo in automatico.
             </li>
             <li>Statistiche: solo conteggi aggregati senza collegamento alla tua identità.</li>
           </ul>

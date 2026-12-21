@@ -95,7 +95,8 @@ describe("informativa: conservazione delle foto", () => {
     assert.match(page, /Fotografie<\/strong>: le conserviamo al massimo/);
     const limits = read("src/modules/photos/limits.ts");
     assert.match(limits, /PHOTO_RETENTION_DAYS = \d+/);
-    // il termine per i dati e la trattativa resta aperto (decisione da prendere con il consulente), quello delle foto no
-    assert.match(page, /cancelliamo i dati e la trattativa non è ancora stato fissato/);
+    // anche i termini per richieste, acquisti e prove del consenso vengono dalle costanti usate dalla cancellazione automatica
+    for (const c of ["LEAD_RETENTION_MONTHS", "PURCHASED_RETENTION_YEARS", "CONSENT_EVIDENCE_RETENTION_YEARS"]) assert.match(page, new RegExp(c));
+    assert.doesNotMatch(page, /non è ancora stato fissato/);
   });
 });
