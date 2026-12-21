@@ -69,7 +69,10 @@ num() { sed -n "s/.*\"$1\":\([0-9][0-9]*\).*/\1/p" "$body" | head -n 1; }
 checked="$(num checked)"
 deleted="$(num deleted)"
 failed="$(num failed)"
+leads_erased="$(num leadsErased)"
+evidence_deleted="$(num evidenceDeleted)"
 echo "Foto scadute: controllate=${checked:-?} cancellate=${deleted:-?} fallite=${failed:-0}"
+echo "Dati oltre la conservazione: richieste cancellate=${leads_erased:-0} prove del consenso cancellate=${evidence_deleted:-0}"
 
 if [ "${failed:-0}" != "0" ]; then
   echo "::warning::${failed} cancellazioni dallo storage non riuscite: verranno riprovate al prossimo giro (nessun dato perso, solo ritardato)"

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { clientIp, rateLimit, RULES, tooManyRequests } from "@/lib/rate-limit";
 import { logError } from "@/lib/log";
 import { loadPhotoCleanupToken, purgeExpiredPhotos } from "@/modules/photos/retention";
+import { purgeExpiredRecords } from "@/modules/privacy/retention";
 
 export const maxDuration = 30;
 
@@ -15,7 +16,8 @@ function sameToken(provided: string, expected: string) {
 }
 
 /**
- * Cancellazione automatica delle foto più vecchie di 15 giorni. Chiamata da un workflow pianificato di GitHub
+ * Cancellazione automatica delle foto più vecchie di 15 giorni e, nello stesso giro, delle richieste e delle prove del consenso
+ * oltre i periodi di conservazione dell'informativa privacy. Chiamata da un workflow pianificato di GitHub
  * Actions (.github/workflows/photo-cleanup.yml), mai dal browser. Idempotente: una foto già cancellata non
  * compare più tra le candidate al giro successivo; le foto non ancora cancellate (errore transitorio) vengono
  * semplicemente riprovate.
@@ -43,7 +45,12 @@ export async function POST(request: Request) {
 
   try {
     const { checked, deleted, failed } = await purgeExpiredPhotos();
-    return NextResponse.json({ checked, deleted, failed }, { headers: noStore });
+    // stesso giro: richieste e prove del consenso oltre i periodi dell'informativa (src/modules/privacy/retention.ts)
+    const records = await purgeExpiredRecords();
+    return NextResponse.json(
+      { checked, deleted, failed: failed + records.failed, leadsErased: records.leadsErased, evidenceDeleted: records.evidenceDeleted },
+      { headers: noStore },
+    );
   } catch (err) {
     logError("api/photos/cleanup", err);
     return NextResponse.json({ error: "Pulizia non riuscita" }, { status: 503, headers: noStore });

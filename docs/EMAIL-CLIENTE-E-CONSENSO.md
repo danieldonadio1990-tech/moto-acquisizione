@@ -40,10 +40,10 @@ viene ridotto alla **prova minima** in `marketing_consent_evidence`, con solo: s
 - **Atomicità:** se la riduzione fallisce, la cancellazione intera viene annullata (la richiesta non sparisce).
 - **Richieste già esistenti** (prima della 0006) non hanno righe nel registro: la cancellazione funziona e non crea nessuna prova.
 
-### ⚠️ DECISIONE APERTA: periodo di conservazione della prova minima
-Il **periodo di conservazione non è stato fissato**: va definito con il consulente privacy (e indicato poi nell'informativa). Per questo motivo **non esiste nessuna
-cancellazione automatica** (nessuna scadenza, nessun job): le righe di `marketing_consent_evidence` restano fino a quando non si decide. Quando il periodo sarà
-approvato servirà: (1) fissarlo in codice/documentazione, (2) aggiungere uno script di cancellazione delle righe scadute (a mano o pianificato), (3) aggiornare l'informativa.
+### Conservazione della prova minima: 5 anni (decisa il 2026-12-21)
+La prova minima si conserva **5 anni** dalla registrazione (`archivedAt`) e poi si cancella in automatico (`src/modules/privacy/retention.ts`, chiamata dal giro giornaliero
+di pulizia, stessa rotta e stesso workflow delle foto). Il periodo è in `src/modules/privacy/retention-periods.ts` e va tenuto uguale al testo dell'informativa.
+Scelta del titolare, senza revisione di un professionista: se in futuro un consulente indica un altro periodo, si cambia solo quella costante e il testo.
 
 ## Migrazione 0006 (additiva)
 `drizzle/0006_email_cliente_consenso_marketing.sql`: **due nuove tabelle** (`marketing_consents`, `marketing_consent_evidence`) e **5 nuove colonne** su `leads` (`customer_email_*`), più
