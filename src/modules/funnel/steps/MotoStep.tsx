@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef } from "react";
 import { listBrands, listModels, getModel, maxYear, MIN_YEAR, OTHER_MODEL_ID } from "@/modules/catalog";
 import { Choices, SelectField, StepTitle, TextField } from "../ui";
 import { OTHER_BRAND, type FunnelState } from "../state";
@@ -24,14 +25,39 @@ export function MotoStep({
   const catalogModel = getModel(moto.modelId);
   const years = Array.from({ length: maxYear() - MIN_YEAR + 1 }, (_, i) => maxYear() - i);
 
+  // Le scelte a pulsanti non portano il campo al centro dello schermo (lo fanno solo i campi di testo): dopo una scelta il blocco
+  // che si apre sotto sarebbe fuori dallo schermo, dietro la barra «Continua», e sembrerebbe che non succeda nulla.
+  // Quindi, solo dopo un tocco dell'utente (non quando si riprendono i dati salvati), si fa scorrere la pagina fino al blocco nuovo.
+  const interacted = useRef(false);
+  const brandBlockRef = useRef<HTMLDivElement>(null); // «Scrivi la marca» oppure «Modello»
+  const otherModelRef = useRef<HTMLDivElement>(null); // «Scrivi il modello»
+  const detailsRef = useRef<HTMLDivElement>(null); // cilindrata, anno, versione
+  const reveal = (el: HTMLElement | null) => el?.scrollIntoView({ block: "start", behavior: "smooth" });
+  // se cambiano insieme marca e modello («Altro» o marca senza modelli in catalogo) vale solo lo scorrimento della marca
+  const brandJustChanged = useRef(false);
+  useEffect(() => {
+    if (interacted.current && moto.brand) {
+      brandJustChanged.current = true;
+      reveal(brandBlockRef.current ?? otherModelRef.current ?? detailsRef.current);
+    }
+  }, [moto.brand]);
+  useEffect(() => {
+    if (interacted.current && moto.modelId && !brandJustChanged.current) reveal(otherModelRef.current ?? detailsRef.current);
+  }, [moto.modelId]);
+  useEffect(() => {
+    brandJustChanged.current = false; // dichiarato per ultimo: si azzera a ogni render, dopo i due effetti sopra
+  });
+
   // "Altro" o marca senza modelli in catalogo: marca/modello si scrivono a mano, senza dover scegliere un modello inesistente
-  const setBrand = (brand: string) =>
+  const setBrand = (brand: string) => {
+    interacted.current = true;
     onChange({
       brand,
       modelId: brand === OTHER_BRAND || listModels(brand).length === 0 ? OTHER_MODEL_ID : "",
       modelOther: "",
       displacement: "",
     });
+  };
 
   return (
     <>
@@ -48,7 +74,7 @@ export function MotoStep({
         />
 
         {isFreeBrand && (
-          <div className="step-in">
+          <div ref={brandBlockRef} className="step-in scroll-mt-28">
             <TextField
               label="Scrivi la marca"
               value={moto.brandOther}
@@ -60,21 +86,24 @@ export function MotoStep({
         )}
 
         {moto.brand && !isFreeBrand && models.length > 0 && (
-          <div className="step-in">
+          <div ref={brandBlockRef} className="step-in scroll-mt-28">
             <Choices
               legend="Modello"
               name="model"
               columns={models.length + 1 > 4 ? 3 : 2}
               value={moto.modelId}
               options={[...models.map((m) => ({ value: m.id, label: m.name })), { value: OTHER_MODEL_ID, label: "Altro" }]}
-              onChange={(v) => onChange({ modelId: v, displacement: "" })}
+              onChange={(v) => {
+                interacted.current = true;
+                onChange({ modelId: v, displacement: "" });
+              }}
               error={errors.modelId}
             />
           </div>
         )}
 
         {moto.modelId === OTHER_MODEL_ID && (
-          <div className="step-in">
+          <div ref={otherModelRef} className="step-in scroll-mt-28">
             <TextField
               label="Scrivi il modello"
               hint={moto.brand === "Piaggio" ? "Per una Vespa scrivi il nome completo, es. Vespa Primavera" : undefined}
@@ -87,7 +116,7 @@ export function MotoStep({
         )}
 
         {moto.modelId && (
-          <div className="step-in space-y-8">
+          <div ref={detailsRef} className="step-in scroll-mt-28 space-y-8">
             {catalogModel && catalogModel.displacements.length > 1 ? (
               <Choices
                 legend="Cilindrata"
