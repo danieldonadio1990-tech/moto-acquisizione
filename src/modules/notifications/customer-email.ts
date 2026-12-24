@@ -25,7 +25,8 @@ export type CustomerEmailContext = {
   contactEmail?: string;
 };
 
-const C = { asphalt: "#15181b", asphaltSoft: "#363c41", paper: "#fbfbf8", chalk: "#e9ebe7", plate: "#f1bf1a", concrete: "#565c60", line: "#c3c8c1" };
+// Email a tema scuro, come il sito: sfondo nero, scheda grafite, testo chiaro, giallo segnale per l'azione
+const C = { black: "#000000", asphalt: "#f5f5f2", asphaltSoft: "#c9cac7", paper: "#141416", chalk: "#0b0b0c", panel: "#1d1d20", plate: "#f1bf1a", ink: "#0b0b0c", concrete: "#9b9d9f", line: "#2a2b2e" };
 const FONT = "Arial, Helvetica, sans-serif";
 
 export function escapeHtml(v: string): string {
@@ -81,19 +82,19 @@ export function buildCustomerEmail(input: CustomerEmailInput, ctx: CustomerEmail
 
   const html = `<!doctype html>
 <html lang="it">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${escapeHtml(CUSTOMER_EMAIL_TITLE)}</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>${escapeHtml(CUSTOMER_EMAIL_TITLE)}</title></head>
 <body style="margin:0;padding:0;background:${C.chalk};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.chalk};">Conferma di ricezione: ti ricontattiamo entro ${escapeHtml(ctx.responseTime)}.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.chalk};"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${C.paper};">
-  <tr><td align="left" style="background:${C.asphalt};padding:22px 32px;"><img src="${escapeHtml(logo)}" width="200" alt="${escapeHtml(ctx.brandName)}" style="display:block;border:0;width:200px;max-width:100%;height:auto;"></td></tr>
+  <tr><td align="left" style="background:${C.black};padding:22px 32px;"><img src="${escapeHtml(logo)}" width="200" alt="${escapeHtml(ctx.brandName)}" style="display:block;border:0;width:200px;max-width:100%;height:auto;"></td></tr>
   <tr><td style="background:${C.plate};height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
   <tr><td style="padding:32px 32px 8px 32px;font-family:${FONT};">
     <h1 style="margin:0 0 16px 0;font-size:30px;line-height:1.1;font-weight:bold;color:${C.asphalt};">${escapeHtml(CUSTOMER_EMAIL_TITLE)}</h1>
     <p style="margin:0 0 8px 0;font-size:17px;line-height:1.5;color:${C.asphaltSoft};"><strong style="color:${C.asphalt};">${escapeHtml(greet)}</strong> ${escapeHtml(intro)}</p>
   </td></tr>
   <tr><td style="padding:8px 32px 20px 32px;font-family:${FONT};">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-left:6px solid ${C.plate};background:${C.chalk};"><tr><td style="padding:16px 18px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-left:6px solid ${C.plate};background:${C.panel};"><tr><td style="padding:16px 18px;">
       <p style="margin:0 0 6px 0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;color:${C.concrete};">Codice richiesta</p>
       <p style="margin:0 0 10px 0;font-size:28px;letter-spacing:4px;font-weight:bold;color:${C.asphalt};">${escapeHtml(code)}</p>
       <p style="margin:0;font-size:15px;line-height:1.5;color:${C.asphaltSoft};">${escapeHtml(confirm)}</p>
@@ -106,16 +107,16 @@ export function buildCustomerEmail(input: CustomerEmailInput, ctx: CustomerEmail
   </td></tr>
   ${
     mail
-      ? `<tr><td style="padding:20px 32px 8px 32px;font-family:${FONT};"><a href="mailto:${escapeHtml(mail)}" style="display:inline-block;background:${C.plate};color:${C.asphalt};font-weight:bold;font-size:16px;text-decoration:none;padding:14px 22px;">Hai domande? Scrivici</a></td></tr>`
+      ? `<tr><td style="padding:20px 32px 8px 32px;font-family:${FONT};"><a href="mailto:${escapeHtml(mail)}" style="display:inline-block;background:${C.plate};color:${C.ink};font-weight:bold;font-size:16px;text-decoration:none;padding:14px 22px;border-radius:999px;">Hai domande? Scrivici</a></td></tr>`
       : ""
   }
   <tr><td style="padding:28px 32px 28px 32px;font-family:${FONT};">
     <p style="margin:0;font-size:16px;line-height:1.5;color:${C.asphalt};">A presto,<br><strong>${escapeHtml(ctx.brandName)}</strong></p>
     <p style="margin:4px 0 0 0;font-size:13px;color:${C.concrete};">Acquisto diretto di moto usate · ${escapeHtml(ctx.area)}</p>
   </td></tr>
-  <tr><td style="background:${C.asphalt};padding:18px 32px;font-family:${FONT};">
-    <p style="margin:0 0 6px 0;font-size:12px;line-height:1.5;color:#d9dcd7;">${escapeHtml(service)}</p>
-    <p style="margin:0;font-size:12px;line-height:1.5;color:#d9dcd7;">Hai ricevuto questa email perché hai inviato una richiesta su ${escapeHtml(origin.replace(/^https?:\/\//, ""))}. <a href="${escapeHtml(privacy)}" style="color:${C.plate};">Informativa privacy</a></p>
+  <tr><td style="background:${C.black};padding:18px 32px;font-family:${FONT};">
+    <p style="margin:0 0 6px 0;font-size:12px;line-height:1.5;color:${C.asphaltSoft};">${escapeHtml(service)}</p>
+    <p style="margin:0;font-size:12px;line-height:1.5;color:${C.asphaltSoft};">Hai ricevuto questa email perché hai inviato una richiesta su ${escapeHtml(origin.replace(/^https?:\/\//, ""))}. <a href="${escapeHtml(privacy)}" style="color:${C.plate};">Informativa privacy</a></p>
   </td></tr>
 </table>
 </td></tr></table>

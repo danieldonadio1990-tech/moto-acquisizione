@@ -130,12 +130,12 @@ describe("1. Contenuto dell'email al cliente", () => {
     for (const re of [/hai venduto/i, /moto (è stata )?acquistata/i, /abbiamo acquistato/i, /offerta di \d/i, /gratis/i]) assert.doesNotMatch(m.html + m.text, re);
   });
 
-  test("logo ufficiale con URL assoluto https, palette originale con giallo segnale, nessun colore estraneo", () => {
+  test("logo ufficiale con URL assoluto https, tema scuro con giallo segnale, nessun colore estraneo", () => {
     const m = ce.buildCustomerEmail(input, CTX);
     assert.match(m.html, /<img src="https:\/\/compriamo-moto\.it\/brand\/v2\/email-logo\.png"[^>]*alt="Compriamo Moto"/);
     const colors = new Set([...m.html.matchAll(/#[0-9a-fA-F]{6}\b/g)].map((x) => x[0].toLowerCase()));
-    for (const c of ["#f1bf1a", "#15181b", "#fbfbf8", "#e9ebe7"]) assert.ok(colors.has(c), `manca ${c}`);
-    const allowed = new Set(["#f1bf1a", "#15181b", "#363c41", "#fbfbf8", "#e9ebe7", "#565c60", "#c3c8c1", "#d9dcd7"]);
+    for (const c of ["#f1bf1a", "#000000", "#141416", "#f5f5f2"]) assert.ok(colors.has(c), `manca ${c}`);
+    const allowed = new Set(["#f1bf1a", "#000000", "#f5f5f2", "#c9cac7", "#141416", "#0b0b0c", "#1d1d20", "#9b9d9f", "#2a2b2e"]);
     for (const c of colors) assert.ok(allowed.has(c), `colore fuori palette: ${c}`);
     assert.doesNotMatch(m.html, /coral|#ff7|#f87/i);
   });
