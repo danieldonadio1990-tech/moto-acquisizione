@@ -80,10 +80,10 @@ export const PROVIDERS = {
 
 /**
  * Versione dell'informativa, salvata insieme alla presa visione dell'utente.
- * Resta "draft-…" finché il testo e i dati sopra non sono completati e approvati;
- * poi passare a "1.0" (e incrementare a ogni modifica del testo).
+ * "1.0" dal 2026-12-24 (approvata dal titolare, senza revisione di un professionista; vedi docs/CONFORMITA-MINIMA.md):
+ * incrementare a ogni modifica del testo. Una versione "draft-…" spegne l'indicizzazione.
  */
-export const PRIVACY_POLICY_VERSION = "draft-6";
+export const PRIVACY_POLICY_VERSION = "1.0";
 
 // ----------------------------------------------------------------------------
 // Funzioni di supporto (non contengono dati: non serve modificarle)

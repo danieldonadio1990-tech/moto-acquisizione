@@ -477,7 +477,7 @@ describe("6. Modulo, homepage e informativa", () => {
     assert.match(read("src/app/privacy/page.tsx"), /LEGAL\.holderName/);
   });
 
-  test("informativa: conferma di ricezione, consenso marketing facoltativo e revoca, versione aggiornata (ancora bozza = indicizzazione spenta)", async () => {
+  test("informativa: conferma di ricezione, consenso marketing facoltativo e revoca, versione definitiva (1.0 = indicizzazione accesa in produzione)", async () => {
     const page = read("src/app/privacy/page.tsx");
     assert.match(page, /email di conferma/i);
     assert.match(page, /consenso/i);
@@ -485,10 +485,18 @@ describe("6. Modulo, homepage e informativa", () => {
     assert.match(page, /revoc/i);
     assert.match(page, /facoltativ/i);
     const biz = await import("@/config/business");
-    assert.match(biz.PRIVACY_POLICY_VERSION, /^draft-\d+$/); // resta bozza: indicizzazione spenta
-    assert.equal(biz.PRIVACY_POLICY_IS_DRAFT, true);
+    assert.match(biz.PRIVACY_POLICY_VERSION, /^\d+\.\d+$/); // versione definitiva
+    assert.equal(biz.PRIVACY_POLICY_IS_DRAFT, false);
     const seo = await import("@/config/seo");
-    assert.equal(seo.indexingEnabled(), false);
+    const env = { ...process.env };
+    try {
+      delete process.env.SITE_INDEXING; delete process.env.VERCEL_ENV; delete process.env.NETLIFY; delete process.env.CONTEXT;
+      assert.equal(seo.indexingEnabled(), true);
+      process.env.SITE_INDEXING = "false";
+      assert.equal(seo.indexingEnabled(), false, "SITE_INDEXING=false resta un interruttore di emergenza");
+    } finally {
+      process.env = env;
+    }
   });
 });
 
