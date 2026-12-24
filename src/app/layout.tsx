@@ -40,6 +40,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: `${BRAND.tagline} | ${BRAND.name}`, description: BRAND.description },
   robots: indexingEnabled() ? { index: true, follow: true } : { index: false, follow: false },
   formatDetection: { telephone: false },
+  // verifica di proprietà su Google Search Console (valore pubblico, non è un segreto)
+  verification: { google: "vqw8gNc8u-f7EZsVte5k5sQV8rOdsebpI-mq2Kbkb5c" },
 };
 
 export const viewport: Viewport = {
