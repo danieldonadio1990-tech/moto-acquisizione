@@ -384,3 +384,13 @@ test("hero: desktop con testo a sinistra e immagine a destra (pannello di marca 
   assert.match(home, /order-3 mt-4 md:order-4/, "su smartphone il pulsante viene subito dopo il titolo");
   assert.match(readFileSync("src/config/images.ts", "utf8"), /hero:\s*\{[^}]*width: 1600, height: 1200/);
 });
+
+test("modulo, passo «Che moto hai?»: dopo una scelta a pulsanti la pagina scorre al blocco che si apre (non solo i campi di testo)", () => {
+  const step = readFileSync("src/modules/funnel/steps/MotoStep.tsx", "utf8");
+  assert.match(step, /scrollIntoView\(\{ block: "start", behavior: "smooth" \}\)/);
+  // solo dopo un tocco dell'utente: riprendere i dati salvati non deve far scorrere la pagina
+  assert.match(step, /interacted\.current = true/);
+  assert.match(step, /interacted\.current && moto\.brand/);
+  // il blocco di destinazione non deve finire sotto l'intestazione fissa
+  assert.match(step, /scroll-mt-28/);
+});
