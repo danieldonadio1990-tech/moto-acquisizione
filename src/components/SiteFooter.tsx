@@ -6,7 +6,7 @@ import { photoCredits } from "@/config/images";
 /** Footer: mostra solo i dati aziendali già compilati; i segnaposto non compaiono mai in pagina. */
 export function SiteFooter() {
   const company = [LEGAL.companyName, LEGAL.address].filter((v) => !isPlaceholder(v)).join(", ");
-  const vat = isPlaceholder(LEGAL.vatNumber) ? null : LEGAL.vatNumber;
+  const vat = isPlaceholder(LEGAL.vatNumber) ? null : `${LEGAL.vatNumber}${LEGAL.rea ? ` · REA ${LEGAL.rea}` : ""}`;
   const contacts = contactLinks();
   const email = isPlaceholder(CONTACTS.email) ? null : CONTACTS.email;
   const credits = photoCredits();

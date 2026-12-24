@@ -31,10 +31,12 @@ describe("pagina privacy", () => {
       assert.ok(page.includes(h), h);
     }
   });
-  test("nessuna affermazione non verificata: niente tempi di conservazione, garanzie sui trasferimenti, località dei fornitori o ruoli contrattuali", () => {
+  test("nessuna affermazione non verificata: niente tempi di conservazione non deliberati, garanzie non verificate, località dei fornitori o ruoli contrattuali", () => {
     const text = page.replace(/\/\*[\s\S]*?\*\//g, "");
-    assert.doesNotMatch(text, /\b\d+\s*(mesi|anni)\b/i, "tempi di conservazione non deliberati");
-    assert.doesNotMatch(text, /clausole contrattuali|standard contractual|data privacy framework|decisione di adeguatezza|adeguate garanzie/i);
+    assert.doesNotMatch(text, /\b\d+\s*(mesi|anni)\b/i, "i tempi di conservazione vengono dalle costanti, non scritti nel testo");
+    // le garanzie sui trasferimenti sono dichiarate solo per i quattro fornitori i cui contratti (DPA) sono stati letti il 2026-12-24 (docs/CONFORMITA-MINIMA.md)
+    assert.match(text, /Data Privacy Framework[\s\S]{0,300}clausole contrattuali standard/i);
+    assert.doesNotMatch(text, /adeguate garanzie|garantiamo/i);
     assert.doesNotMatch(text, /responsabili del trattamento|responsabile del trattamento/i);
     assert.doesNotMatch(text, /supabase[^.]*(francoforte|unione europea|ue\b)/i);
   });

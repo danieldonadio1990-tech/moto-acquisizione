@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           <h2>Chi tratta i tuoi dati</h2>
           <p>
             Titolare del trattamento: <strong>{LEGAL.holderName}</strong>, {LEGAL.legalForm}, che esercita l&apos;attività di {LEGAL.activity}. Sede legale:{" "}
-            {LEGAL.address}. Partita IVA {LEGAL.vatNumber}. Il sito è gestito direttamente dal titolare.
+            {LEGAL.address}. Partita IVA {LEGAL.vatNumber}, REA {LEGAL.rea}. Il sito è gestito direttamente dal titolare.
           </p>
           <p className="mt-2">
             Per qualsiasi domanda sui tuoi dati scrivi a {mail(LEGAL.privacyEmail)} oppure, via PEC, a {mail(LEGAL.pec)}.
@@ -143,8 +143,11 @@ export default function PrivacyPage() {
         <section>
           <h2>Trasferimenti fuori dall&apos;Unione europea</h2>
           <p>
-            Questa informativa non dichiara se i fornitori trasferiscano dati fuori dallo Spazio economico europeo né con quali garanzie,
-            perché non è stato ancora verificato con ciascuno di loro. Puoi chiedere informazioni aggiornate a {mail(LEGAL.privacyEmail)}.
+            {PROVIDERS.hosting}, {PROVIDERS.database}, {PROVIDERS.storage} e {PROVIDERS.notifications} hanno sede o trattano dati anche fuori dallo Spazio economico
+            europeo, ad esempio negli Stati Uniti. Il trasferimento si basa sull&apos;EU-U.S. Data Privacy Framework (decisione di adeguatezza della Commissione europea) o,
+            in alternativa, sulle clausole contrattuali standard della Commissione europea, richiamate nei contratti di trattamento dei dati di ciascun fornitore.
+            Per la posta elettronica e per WhatsApp, che usiamo solo per scriverti, valgono le condizioni dei rispettivi fornitori. Puoi chiedere informazioni
+            aggiornate e una copia delle garanzie a {mail(LEGAL.privacyEmail)}.
           </p>
         </section>
 
