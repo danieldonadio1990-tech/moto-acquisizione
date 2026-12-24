@@ -143,8 +143,11 @@ export default function PrivacyPage() {
         <section>
           <h2>Trasferimenti fuori dall&apos;Unione europea</h2>
           <p>
-            Questa informativa non dichiara se i fornitori trasferiscano dati fuori dallo Spazio economico europeo né con quali garanzie,
-            perché non è stato ancora verificato con ciascuno di loro. Puoi chiedere informazioni aggiornate a {mail(LEGAL.privacyEmail)}.
+            {PROVIDERS.hosting}, {PROVIDERS.database}, {PROVIDERS.storage} e {PROVIDERS.notifications} hanno sede o trattano dati anche fuori dallo Spazio economico
+            europeo, ad esempio negli Stati Uniti. Il trasferimento si basa sull&apos;EU-U.S. Data Privacy Framework (decisione di adeguatezza della Commissione europea) o,
+            in alternativa, sulle clausole contrattuali standard della Commissione europea, richiamate nei contratti di trattamento dei dati di ciascun fornitore.
+            Per la posta elettronica e per WhatsApp, che usiamo solo per scriverti, valgono le condizioni dei rispettivi fornitori. Puoi chiedere informazioni
+            aggiornate e una copia delle garanzie a {mail(LEGAL.privacyEmail)}.
           </p>
         </section>
 
