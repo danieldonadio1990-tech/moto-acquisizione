@@ -119,7 +119,7 @@ export function SelectField({
         }`}
         style={{
           backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%2320252b' stroke-width='2' fill='none'/%3E%3C/svg%3E\")",
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23f5f5f2' stroke-width='2' fill='none'/%3E%3C/svg%3E\")",
         }}
         {...props}
       >

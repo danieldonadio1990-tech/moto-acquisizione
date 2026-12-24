@@ -87,18 +87,41 @@ export function MotoStep({
 
         {moto.brand && !isFreeBrand && models.length > 0 && (
           <div ref={brandBlockRef} className="step-in scroll-mt-28">
-            <Choices
-              legend="Modello"
-              name="model"
-              columns={models.length + 1 > 4 ? 3 : 2}
-              value={moto.modelId}
-              options={[...models.map((m) => ({ value: m.id, label: m.name })), { value: OTHER_MODEL_ID, label: "Altro" }]}
-              onChange={(v) => {
-                interacted.current = true;
-                onChange({ modelId: v, displacement: "" });
-              }}
-              error={errors.modelId}
-            />
+            {models.length > 8 ? (
+              // tanti modelli: elenco a tendina, più comodo da smartphone di una griglia lunga
+              <SelectField
+                label="Modello"
+                value={moto.modelId}
+                onChange={(e) => {
+                  interacted.current = true;
+                  onChange({ modelId: e.target.value, displacement: "" });
+                }}
+                error={errors.modelId}
+              >
+                <option value="" disabled>
+                  Scegli il modello
+                </option>
+                {models.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.name}
+                  </option>
+                ))}
+                <option value={OTHER_MODEL_ID}>Altro</option>
+              </SelectField>
+            ) : (
+              <Choices
+                legend="Modello"
+                name="model"
+                columns={models.length + 1 > 4 ? 3 : 2}
+                value={moto.modelId}
+                options={[...models.map((m) => ({ value: m.id, label: m.name })), { value: OTHER_MODEL_ID, label: "Altro" }]}
+                onChange={(v) => {
+                  interacted.current = true;
+                  onChange({ modelId: v, displacement: "" });
+                }}
+                error={errors.modelId}
+              />
+            )}
           </div>
         )}
 
