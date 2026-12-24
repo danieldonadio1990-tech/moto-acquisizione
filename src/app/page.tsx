@@ -10,6 +10,7 @@ import { ADVANTAGE_ICONS } from "@/components/AdvantageIcons";
 import { BrandSymbol } from "@/components/brand/BrandSymbol";
 import { btnPrimary } from "@/components/buttons";
 import { contactLinks } from "@/config/business";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { ADVANTAGES, AREA, FAQ, HERO, RESPONSE_TIME, STEPS, TRANSPARENCY, WHO_BUYS } from "@/config/home-content";
 
 const PROCESS_ICONS = [ProcessTell, ProcessProposal, ProcessDeal];
@@ -212,6 +213,7 @@ export default function Home() {
           </section>
         )}
 
+        <FaqJsonLd />
         {/* 6 · FAQ */}
         <section id="domande" className="scroll-mt-20 bg-paper">
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">

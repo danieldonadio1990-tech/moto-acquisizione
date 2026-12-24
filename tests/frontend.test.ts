@@ -312,7 +312,7 @@ test("modulo e conferma: CTA, modello di acquisto diretto e cosa succede dopo, s
   }
 });
 
-test("SEO: titolo, descrizione e dati strutturati nuovi; l'indicizzazione resta spenta con la privacy in bozza", () => {
+test("SEO: titolo, descrizione e dati strutturati nuovi; FAQ strutturate; indicizzazione accesa con la privacy definitiva", () => {
   assert.match(BRAND.tagline, /Vendere la moto a Milano/);
   assert.match(BRAND.description, /Compriamo moto usate direttamente dai proprietari a Milano e provincia/);
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /<OrganizationJsonLd \/>/);
@@ -321,8 +321,24 @@ test("SEO: titolo, descrizione e dati strutturati nuovi; l'indicizzazione resta 
   assert.match(layout, /"@type": "Organization"/);
   assert.doesNotMatch(layout, /LocalBusiness|PostalAddress|streetAddress/);
   assert.match(readFileSync("src/app/opengraph-image.alt.txt", "utf8"), /La tua moto, la acquistiamo noi/);
-  assert.ok(PRIVACY_POLICY_IS_DRAFT, "finché l'informativa è in bozza l'indicizzazione deve restare spenta");
-  assert.equal(indexingEnabled(), false);
+  const faq = readFileSync("src/components/FaqJsonLd.tsx", "utf8");
+  assert.match(faq, /"@type": "FAQPage"/);
+  assert.match(faq, /FAQ\.map/, "le FAQ strutturate vengono da quelle visibili, nessun testo in più");
+  assert.match(readFileSync("src/app/page.tsx", "utf8"), /<FaqJsonLd \/>/);
+  // la bozza spegne l'indicizzazione; con l'informativa definitiva si accende (salvo SITE_INDEXING=false o deploy di anteprima)
+  assert.equal(PRIVACY_POLICY_IS_DRAFT, false);
+  const env = { ...process.env };
+  try {
+    delete process.env.SITE_INDEXING; delete process.env.VERCEL_ENV; delete process.env.NETLIFY; delete process.env.CONTEXT;
+    assert.equal(indexingEnabled(), true);
+    process.env.SITE_INDEXING = "false";
+    assert.equal(indexingEnabled(), false);
+    delete process.env.SITE_INDEXING;
+    process.env.NETLIFY = "true"; process.env.CONTEXT = "deploy-preview";
+    assert.equal(indexingEnabled(), false, "le anteprime non si indicizzano");
+  } finally {
+    process.env = env;
+  }
 });
 
 test("icone del processo: tre SVG nel codice, decorative, nessun file esterno", () => {
