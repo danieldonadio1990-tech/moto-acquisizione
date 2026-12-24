@@ -23,7 +23,7 @@ export default function TerminiPage() {
         <section>
           <h2>Chi siamo</h2>
           <p>
-            Il sito {BRAND.name} è gestito da {LEGAL.holderName}, {LEGAL.legalForm}, {LEGAL.address}, partita IVA {LEGAL.vatNumber}.
+            Il sito {BRAND.name} è gestito da {LEGAL.holderName}, {LEGAL.legalForm}, {LEGAL.address}, partita IVA {LEGAL.vatNumber}, REA {LEGAL.rea}.
           </p>
         </section>
 

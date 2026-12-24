@@ -16,7 +16,7 @@ Cancellazione automatica: `src/modules/privacy/retention.ts`, chiamata ogni gior
 
 ## Da verificare a cura del titolare (il codice non può farlo)
 1. **Trasferimenti fuori dal SEE**: per Netlify, Neon, Supabase, Resend, Google (Gmail) e Meta (WhatsApp) controllare e accettare nelle rispettive impostazioni il contratto di trattamento dati (DPA) e le garanzie (clausole contrattuali standard / EU-US Data Privacy Framework). Fatto questo si può scrivere la garanzia nell'informativa (oggi dichiara di non averlo verificato).
-2. **Dati d'impresa obbligatori per un sito commerciale** (D.Lgs. 70/2003, art. 7): oltre a sede, P.IVA, email e PEC già presenti, verificare se serve indicare il numero di iscrizione al Registro delle imprese (REA).
+2. ~~Dati d'impresa obbligatori (D.Lgs. 70/2003, art. 7)~~ **Fatto il 2026-12-24**: aggiunto il numero REA (MI-2741022) a footer, Chi siamo, Termini e informativa.
 3. **Attività di acquisto di beni usati**: verificare con il Comune/Questura o con la camera di commercio gli adempimenti dell'attività (es. comunicazioni e registro per il commercio di cose usate). Non riguarda il sito, ma l'attività.
 4. **Periodi di conservazione**: 12 mesi / 10 anni / 5 anni sono scelte del titolare senza revisione di un professionista.
 5. **Passaggio dell'informativa a "1.0"** (`PRIVACY_POLICY_VERSION` in `src/config/business.ts`): accende da sola l'indicizzazione su Google. Farlo solo dopo i punti 1–4.

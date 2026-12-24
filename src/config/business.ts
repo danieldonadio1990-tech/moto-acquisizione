@@ -47,6 +47,8 @@ export const LEGAL = {
   legalForm: "impresa individuale",
   activity: "commercio al dettaglio online di motocicli e ciclomotori per corrispondenza",
   vatNumber: "13723400969",
+  /** numero di iscrizione al Registro delle imprese (REA), dalla visura camerale */
+  rea: "MI-2741022",
   address: "Via F.lli Bronzetti 8, 20129 Milano (MI)",
   privacyEmail: "compriamo.moto.support@gmail.com",
   pec: "lucadonadio4@pec.it",

@@ -36,7 +36,7 @@ export default function ChiSiamoPage() {
         <section>
           <h2>Chi c&apos;è dietro</h2>
           <p>
-            {LEGAL.holderName}, {LEGAL.legalForm}. Sede: {LEGAL.address}. Partita IVA {LEGAL.vatNumber}.
+            {LEGAL.holderName}, {LEGAL.legalForm}. Sede: {LEGAL.address}. Partita IVA {LEGAL.vatNumber}, REA {LEGAL.rea}.
           </p>
         </section>
 

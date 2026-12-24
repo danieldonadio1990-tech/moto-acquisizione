@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           <h2>Chi tratta i tuoi dati</h2>
           <p>
             Titolare del trattamento: <strong>{LEGAL.holderName}</strong>, {LEGAL.legalForm}, che esercita l&apos;attività di {LEGAL.activity}. Sede legale:{" "}
-            {LEGAL.address}. Partita IVA {LEGAL.vatNumber}. Il sito è gestito direttamente dal titolare.
+            {LEGAL.address}. Partita IVA {LEGAL.vatNumber}, REA {LEGAL.rea}. Il sito è gestito direttamente dal titolare.
           </p>
           <p className="mt-2">
             Per qualsiasi domanda sui tuoi dati scrivi a {mail(LEGAL.privacyEmail)} oppure, via PEC, a {mail(LEGAL.pec)}.
