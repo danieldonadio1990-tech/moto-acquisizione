@@ -108,7 +108,7 @@ export function ContactStep({
                 informativa privacy
               </Link>
               .
-              <span className="mt-1 block text-sm text-concrete">Usiamo i tuoi dati solo per valutare la moto, ricontattarti e confermarti la ricezione della richiesta: resta a Compriamo Moto.</span>
+              <span className="mt-1 block text-sm text-mute">Usiamo i tuoi dati solo per valutare la moto, ricontattarti e confermarti la ricezione della richiesta: resta a Compriamo Moto.</span>
             </span>
           </label>
           {errors.privacyConsent && <FieldError>{errors.privacyConsent}</FieldError>}
@@ -125,13 +125,13 @@ export function ContactStep({
             />
             <span className="leading-snug">
               {MARKETING_CONSENT_TEXT}
-              <span className="mt-1 block text-sm text-concrete">Facoltativo: puoi inviare la richiesta anche senza.</span>
+              <span className="mt-1 block text-sm text-mute">Facoltativo: puoi inviare la richiesta anche senza.</span>
             </span>
           </label>
         </div>
 
         {submitError && (
-          <div role="alert" className="rounded-xl border-2 border-danger bg-paper p-4 font-semibold text-danger">
+          <div role="alert" className="rounded-xl border-2 border-alert bg-card p-4 font-semibold text-alert">
             {submitError}
           </div>
         )}

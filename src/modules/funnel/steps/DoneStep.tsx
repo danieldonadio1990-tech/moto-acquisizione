@@ -44,7 +44,7 @@ export function DoneStep({
 
   return (
     <div>
-      <div aria-hidden className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-ok text-paper">
+      <div aria-hidden className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-good text-fg">
         <IconCheck className="h-8 w-8" />
       </div>
       <h1 data-testid="done-title" className="display text-4xl sm:text-5xl">
@@ -52,71 +52,71 @@ export function DoneStep({
       </h1>
 
       {valuation.kind === "offer" && (
-        <section aria-label="Offerta preliminare" className="mt-6 rounded-2xl bg-asphalt p-6 text-paper shadow-[var(--shadow-card)]">
-          <p className="text-sm font-bold uppercase tracking-wider text-paper/70">Offerta preliminare</p>
-          <p data-testid="valuation-amount" className="display tabular mt-1 text-5xl text-sky sm:text-6xl">
+        <section aria-label="Offerta preliminare" className="mt-6 rounded-2xl bg-void p-6 text-fg shadow-[var(--shadow-card)]">
+          <p className="text-sm font-bold uppercase tracking-wider text-fg/70">Offerta preliminare</p>
+          <p data-testid="valuation-amount" className="display tabular mt-1 text-5xl text-plate sm:text-6xl">
             {formatEuro(valuation.amountCents)}
           </p>
         </section>
       )}
       {valuation.kind === "range" && (
-        <section aria-label="Fascia indicativa" className="mt-6 rounded-2xl bg-asphalt p-6 text-paper shadow-[var(--shadow-card)]">
-          <p className="text-sm font-bold uppercase tracking-wider text-paper/70">Fascia indicativa</p>
-          <p data-testid="valuation-range" className="display tabular mt-1 text-4xl text-sky sm:text-5xl">
+        <section aria-label="Fascia indicativa" className="mt-6 rounded-2xl bg-void p-6 text-fg shadow-[var(--shadow-card)]">
+          <p className="text-sm font-bold uppercase tracking-wider text-fg/70">Fascia indicativa</p>
+          <p data-testid="valuation-range" className="display tabular mt-1 text-4xl text-plate sm:text-5xl">
             {formatEuro(valuation.lowCents)} – {formatEuro(valuation.highCents)}
           </p>
         </section>
       )}
 
       {hasAmount ? (
-        <p className="mt-4 max-w-[52ch] leading-relaxed text-asphalt-soft">
+        <p className="mt-4 max-w-[52ch] leading-relaxed text-fg-soft">
           Si tratta di una valutazione <strong>preliminare</strong>, non di un acquisto concluso né di un impegno: il prezzo finale
           dipende dalla verifica delle condizioni e dei dati della moto.
         </p>
       ) : (
-        <p className="mt-4 max-w-[52ch] text-lg leading-snug text-asphalt-soft">
+        <p className="mt-4 max-w-[52ch] text-lg leading-snug text-fg-soft">
           Abbiamo ricevuto la richiesta per la tua moto{motoLabel ? `: ${motoLabel}` : ""}. Non è ancora un acquisto concluso:
           Compriamo Moto analizzerà le informazioni e ti ricontatterà entro 24-48 ore.
         </p>
       )}
 
-      <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-2xl bg-paper p-4 text-sm ring-1 ring-line">
-        <dt className="font-bold text-concrete">Moto</dt>
+      <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-2xl bg-card p-4 text-sm ring-1 ring-edge">
+        <dt className="font-bold text-mute">Moto</dt>
         <dd>{summary.label || motoLabel}</dd>
         {summary.year ? (
           <>
-            <dt className="font-bold text-concrete">Anno</dt>
+            <dt className="font-bold text-mute">Anno</dt>
             <dd>{summary.year}</dd>
           </>
         ) : null}
         {summary.mileage !== undefined ? (
           <>
-            <dt className="font-bold text-concrete">Chilometri</dt>
+            <dt className="font-bold text-mute">Chilometri</dt>
             <dd>{summary.mileage.toLocaleString("it-IT")}</dd>
           </>
         ) : null}
       </dl>
 
-      <div className="on-dark mt-6 rounded-2xl bg-asphalt p-5 text-paper">
-        <p className="text-sm font-bold uppercase tracking-wider text-paper/70">Codice richiesta</p>
-        <p data-testid="request-code" className="display tabular mt-1 text-5xl tracking-[0.18em] text-sky sm:text-6xl">
+      <div className="on-dark mt-6 rounded-2xl bg-void p-5 text-fg">
+        <p className="text-sm font-bold uppercase tracking-wider text-fg/70">Codice richiesta</p>
+        <p data-testid="request-code" className="display tabular mt-1 text-5xl tracking-[0.18em] text-plate sm:text-6xl">
           {code}
         </p>
-        <p className="mt-2 text-sm text-paper/70">Conservalo: ti serve se vuoi parlare di questa richiesta con noi.</p>
+        <p className="mt-2 text-sm text-fg/70">Conservalo: ti serve se vuoi parlare di questa richiesta con noi.</p>
       </div>
 
       <h2 className="mt-8 text-lg font-bold">Cosa succede ora</h2>
       <ol className="mt-3 space-y-3">
         {NEXT.map((t, i) => (
           <li key={t} className="flex items-start gap-3">
-            <span className="display flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-plate text-lg text-asphalt">
+            <span className="display flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-plate text-lg text-ink">
               {i + 1}
             </span>
-            <span className="pt-1 leading-snug text-asphalt-soft">{t}</span>
+            <span className="pt-1 leading-snug text-fg-soft">{t}</span>
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-sm text-concrete">La tua richiesta di essere ricontattato è già registrata: non devi fare altro.</p>
+      <p className="mt-4 text-sm text-mute">La tua richiesta di essere ricontattato è già registrata: non devi fare altro.</p>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         {waHref && (

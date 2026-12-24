@@ -204,7 +204,7 @@ test("footer: i dati aziendali segnaposto non vengono mostrati al pubblico", () 
 
 test("palette Compriamo Moto: grafite, bianco sporco, pietra, giallo segnale (e suo hover/testo), testi e bordi", () => {
   const css = readFileSync("src/app/globals.css", "utf8");
-  for (const c of ["#15181b", "#fbfbf8", "#e9ebe7", "#f1bf1a", "#dcaa0d", "#7a5c00", "#565c60", "#c3c8c1"]) assert.ok(css.toLowerCase().includes(c), c);
+  for (const c of ["#15181b", "#fbfbf8", "#e9ebe7", "#f1bf1a", "#7a5c00", "#565c60", "#c3c8c1", "#0b0b0c", "#f5f5f2", "#ffd23f"]) assert.ok(css.toLowerCase().includes(c), c);
   assert.doesNotMatch(css, /--color-signal|#f5c928|#1a3fa8|#2563eb|#1d4ed8|#0b1220|#7fb0ff/i, "residui della vecchia palette");
 });
 
@@ -223,6 +223,13 @@ test("contrasto WCAG: coppie di colori del brand (testo 4.5:1, bordi dei control
   ];
   for (const [fg, bg] of text) assert.ok(ratio(tok(fg), tok(bg)) >= 4.5, `${fg} su ${bg}: ${ratio(tok(fg), tok(bg)).toFixed(2)}`);
   for (const bg of ["paper", "chalk"]) assert.ok(ratio(tok("field"), tok(bg)) >= 3, `bordo campi su ${bg}`);
+  // sito pubblico, tema scuro
+  const dark: [string, string][] = [
+    ["fg", "night"], ["fg", "void"], ["fg", "card"], ["fg", "raised"], ["fg-soft", "night"], ["fg-soft", "card"], ["mute", "night"], ["mute", "void"], ["mute", "card"],
+    ["plate", "night"], ["plate", "card"], ["ink", "plate"], ["ink", "plate-deep"], ["good", "card"], ["alert", "card"], ["alert", "night"],
+  ];
+  for (const [f, b] of dark) assert.ok(ratio(tok(f), tok(b)) >= 4.5, `${f} su ${b}: ${ratio(tok(f), tok(b)).toFixed(2)}`);
+  for (const bg of ["night", "card"]) assert.ok(ratio(tok("outline"), tok(bg)) >= 3, `bordo campi su ${bg}`);
 });
 
 // ---- Contatti: WhatsApp e telefono separati ----------------------------------------------------------------------------

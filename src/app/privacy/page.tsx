@@ -22,10 +22,10 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-10 md:py-16">
       <BrandMark />
-      <p className="label mt-10 text-concrete">Privacy</p>
+      <p className="label mt-10 text-mute">Privacy</p>
       <h1 className="display mt-2 text-5xl sm:text-6xl">Informativa privacy</h1>
 
-      <div className="mt-8 space-y-8 text-base leading-relaxed text-asphalt-soft [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:uppercase [&_h2]:leading-none [&_h2]:text-asphalt [&_li]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5">
+      <div className="mt-8 space-y-8 text-base leading-relaxed text-fg-soft [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:leading-tight [&_h2]:text-fg [&_li]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5">
         <section>
           <h2>Chi tratta i tuoi dati</h2>
           <p>
@@ -199,7 +199,7 @@ export default function PrivacyPage() {
         </section>
       </div>
 
-      <p className="mt-10 border-t border-line pt-6 text-sm">
+      <p className="mt-10 border-t border-edge pt-6 text-sm">
         <Link href="/" className="font-semibold underline underline-offset-4">
           Torna al sito
         </Link>

@@ -5,21 +5,20 @@ import { OrganizationJsonLd } from "@/components/OrganizationJsonLd";
 import { indexingEnabled } from "@/config/seo";
 import "./globals.css";
 
-// Instrument Sans (testo ed etichette) e Big Shoulders Display (titoli): SIL Open Font License, self-hosted,
-// nessuna richiesta a server esterni (licenze in src/fonts/OFL-brand-v2.txt)
+// Geist (testo) e Archivo (titoli): SIL Open Font License, self-hosted, nessuna richiesta a server esterni
+// (licenze in src/fonts/OFL-geist.txt e OFL-archivo.txt)
 const body = localFont({
-  src: "../fonts/instrument-sans-latin-wght-normal.woff2",
+  src: "../fonts/geist-latin-wght-normal.woff2",
   variable: "--font-body",
-  weight: "400 700",
+  weight: "100 900",
   style: "normal",
   display: "swap",
 });
 const display = localFont({
-  src: [
-    { path: "../fonts/big-shoulders-display-latin-800-normal.woff2", weight: "800", style: "normal" },
-    { path: "../fonts/big-shoulders-display-latin-900-normal.woff2", weight: "900", style: "normal" },
-  ],
+  src: "../fonts/archivo-latin-wdth-normal.woff2",
   variable: "--font-display-face",
+  weight: "100 900",
+  style: "normal",
   display: "swap",
 });
 
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#15181b",
+  themeColor: "#0b0b0c",
   width: "device-width",
   viewportFit: "cover",
   initialScale: 1,

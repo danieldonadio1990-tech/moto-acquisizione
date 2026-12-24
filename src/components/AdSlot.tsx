@@ -10,14 +10,14 @@ export function AdSlot({ id }: { id: AdSlotId }) {
   if (!c) return null;
   return (
     <aside aria-label="Contenuto sponsorizzato" className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
-      <p className="label text-concrete">Sponsorizzato</p>
-      <a href={c.href} rel="sponsored noopener noreferrer" target="_blank" className="mt-2 block border border-line bg-paper p-4 hover:border-asphalt">
+      <p className="label text-mute">Sponsorizzato</p>
+      <a href={c.href} rel="sponsored noopener noreferrer" target="_blank" className="mt-2 block border border-edge bg-card p-4 hover:border-fg">
         {c.image && (
           // eslint-disable-next-line @next/next/no-img-element -- immagine statica del partner, dimensioni dichiarate
           <img src={c.image.src} alt={c.image.alt} width={c.image.width} height={c.image.height} className="mb-3 h-auto w-full" />
         )}
         <span className="display block text-2xl">{c.title}</span>
-        {c.body && <span className="mt-1 block text-asphalt-soft">{c.body}</span>}
+        {c.body && <span className="mt-1 block text-fg-soft">{c.body}</span>}
       </a>
     </aside>
   );

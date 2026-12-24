@@ -1,4 +1,4 @@
-/** Caratteri del sito: nessun monospazio; etichette e dati in Instrument Sans (il font del testo). */
+/** Caratteri del sito: nessun monospazio; etichette e dati in Geist (il font del testo). */
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -31,10 +31,10 @@ describe("caratteri del sito", () => {
     for (const f of walk("src").filter((x) => /\.(tsx?|css)$/.test(x))) assert.doesNotMatch(read(f), /\bfont-mono\b/, f);
   });
 
-  test("restano solo Instrument Sans e Big Shoulders Display", () => {
+  test("restano solo Geist e Archivo", () => {
     const layout = read("src/app/layout.tsx");
-    assert.match(layout, /instrument-sans/);
-    assert.match(layout, /big-shoulders-display/);
+    assert.match(layout, /geist/);
+    assert.match(layout, /archivo/);
     assert.equal((layout.match(/localFont\(/g) ?? []).length, 2);
   });
 });

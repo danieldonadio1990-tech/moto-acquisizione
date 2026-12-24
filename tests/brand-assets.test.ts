@@ -55,8 +55,8 @@ describe("uso nel sito", () => {
     assert.match(read("src/app/opengraph-image.alt.txt"), /Compriamo Moto/);
     assert.equal(read("src/app/icon.svg"), read("public/brand/v2/favicon.svg"));
     assert.equal(read("public/brand/compriamo-moto-logo.svg"), read("public/brand/v2/lockup.svg"));
-    assert.match(read("src/app/manifest.ts"), /theme_color: "#15181b"/);
-    assert.match(read("src/app/layout.tsx"), /themeColor: "#15181b"/);
+    assert.match(read("src/app/manifest.ts"), /theme_color: "#0b0b0c"/);
+    assert.match(read("src/app/layout.tsx"), /themeColor: "#0b0b0c"/);
   });
 
   test("intestazione e piè di pagina usano il marchio; il simbolo del sito ha le stesse forme dei file SVG", () => {

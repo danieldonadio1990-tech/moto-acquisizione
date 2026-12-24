@@ -35,7 +35,7 @@ export function StickyCta({ watchId, hideId }: { watchId: string; hideId: string
   return (
     <div
       inert={!visible}
-      className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_20px_rgba(32,37,43,0.12)] backdrop-blur transition-transform duration-300 ease-out-soft md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-30 border-t border-edge bg-card/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_20px_rgba(32,37,43,0.12)] backdrop-blur transition-transform duration-300 ease-out-soft md:hidden ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
