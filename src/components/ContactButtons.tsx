@@ -26,7 +26,7 @@ export function WhatsAppButton({ from, size = "md", className = "" }: { from: st
       rel="noopener noreferrer"
       aria-label={size === "icon" ? "Scrivici su WhatsApp" : undefined}
       onClick={() => track("whatsapp_click", { from })}
-      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-ok font-extrabold uppercase tracking-wide text-paper transition-colors hover:bg-[#186646] active:translate-y-px ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-good font-extrabold uppercase tracking-wide text-fg transition-colors hover:bg-[#186646] active:translate-y-px ${sizes[size]} ${className}`}
     >
       <IconChat className="h-6 w-6 shrink-0" />
       {size !== "icon" && <span>WhatsApp</span>}
@@ -57,8 +57,8 @@ export function PhoneButton({
   if (!phone) return null;
   const palette =
     tone === "dark"
-      ? "border-2 border-paper/70 text-paper hover:bg-paper hover:text-asphalt"
-      : "border-2 border-asphalt text-asphalt hover:bg-asphalt hover:text-paper";
+      ? "border-2 border-fg/70 text-fg hover:bg-fg hover:text-void"
+      : "border-2 border-fg text-fg hover:bg-fg hover:text-void";
   return (
     <a
       href={phone.href}

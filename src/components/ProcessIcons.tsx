@@ -8,8 +8,8 @@ const ACCENT = "var(--color-plate)";
 /** 1 · scheda con i dati della moto */
 export const ProcessTell = ({ className }: { className?: string }) => (
   <svg {...common} className={className}>
-    <rect x="12" y="8" width="40" height="48" rx="4" fill={ACCENT} stroke="none" opacity="0.9" transform="translate(3 3)" />
-    <rect x="12" y="8" width="40" height="48" rx="4" fill="var(--color-paper)" />
+    <rect x="12" y="8" width="40" height="48" rx="4" fill={ACCENT} stroke="none" opacity="1" transform="translate(3 3)" />
+    <rect x="12" y="8" width="40" height="48" rx="4" fill="var(--color-raised)" />
     <path d="M20 22h24M20 32h24M20 42h14" />
     <circle cx="42" cy="42" r="3" />
   </svg>
@@ -18,8 +18,8 @@ export const ProcessTell = ({ className }: { className?: string }) => (
 /** 2 · proposta: lente su una moto stilizzata */
 export const ProcessProposal = ({ className }: { className?: string }) => (
   <svg {...common} className={className}>
-    <circle cx="28" cy="28" r="18" fill={ACCENT} stroke="none" opacity="0.9" transform="translate(3 3)" />
-    <circle cx="28" cy="28" r="18" fill="var(--color-paper)" />
+    <circle cx="28" cy="28" r="18" fill={ACCENT} stroke="none" opacity="1" transform="translate(3 3)" />
+    <circle cx="28" cy="28" r="18" fill="var(--color-raised)" />
     <circle cx="21" cy="33" r="4" />
     <circle cx="36" cy="33" r="4" />
     <path d="M21 33l5-9h6l4 9M26 24l-2-3h-3M32 24l1-3h4" />
@@ -30,8 +30,8 @@ export const ProcessProposal = ({ className }: { className?: string }) => (
 /** 3 · accordo: stretta di mano semplificata con chiave */
 export const ProcessDeal = ({ className }: { className?: string }) => (
   <svg {...common} className={className}>
-    <circle cx="22" cy="32" r="12" fill={ACCENT} stroke="none" opacity="0.9" transform="translate(3 3)" />
-    <circle cx="22" cy="32" r="12" fill="var(--color-paper)" />
+    <circle cx="22" cy="32" r="12" fill={ACCENT} stroke="none" opacity="1" transform="translate(3 3)" />
+    <circle cx="22" cy="32" r="12" fill="var(--color-raised)" />
     <circle cx="22" cy="32" r="3.5" />
     <path d="M34 32h22M46 32v8M54 32v6" />
   </svg>

@@ -28,9 +28,9 @@ export function KmStep({
         Chilometri percorsi
       </label>
       <div
-        className={`relative mx-auto flex w-full max-w-md cursor-text items-stretch gap-1.5 rounded-2xl bg-asphalt p-3 transition-shadow sm:gap-2 sm:p-4 ${
-          focused ? "ring-4 ring-asphalt" : ""
-        } ${error ? "ring-4 ring-danger" : ""}`}
+        className={`relative mx-auto flex w-full max-w-md cursor-text items-stretch gap-1.5 rounded-2xl bg-void p-3 transition-shadow sm:gap-2 sm:p-4 ${
+          focused ? "ring-4 ring-fg" : ""
+        } ${error ? "ring-4 ring-alert" : ""}`}
         onClick={() => inputRef.current?.focus()}
       >
         {padded.split("").map((d, i) => {
@@ -39,10 +39,10 @@ export function KmStep({
             <span
               key={`${i}-${real ? d : "z"}-${mileage.length}`}
               aria-hidden
-              className="tabular relative flex h-20 flex-1 items-center justify-center overflow-hidden rounded-lg bg-asphalt-raised sm:h-24"
+              className="tabular relative flex h-20 flex-1 items-center justify-center overflow-hidden rounded-lg bg-raised sm:h-24"
             >
               <span
-                className={`display text-[2.6rem] sm:text-6xl ${real ? "digit-roll text-paper" : "text-paper/45"}`}
+                className={`display text-[2.6rem] sm:text-6xl ${real ? "digit-roll text-fg" : "text-fg/45"}`}
               >
                 {d}
               </span>
@@ -50,7 +50,7 @@ export function KmStep({
             </span>
           );
         })}
-        <span aria-hidden className="display flex items-end pb-1 pl-1 text-xl text-sky">
+        <span aria-hidden className="display flex items-end pb-1 pl-1 text-xl text-plate">
           km
         </span>
         <input

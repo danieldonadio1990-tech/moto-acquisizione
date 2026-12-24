@@ -39,7 +39,7 @@ export function Choices<T extends string>({
               className="peer sr-only"
             />
             <span
-              className={`flex items-center justify-center rounded-xl border-2 border-field bg-paper px-3 text-center font-bold transition-colors duration-150 hover:border-asphalt-soft peer-checked:border-asphalt peer-checked:bg-plate peer-checked:text-asphalt peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-asphalt ${
+              className={`flex items-center justify-center rounded-xl border-2 border-outline bg-card px-3 text-center font-bold transition-colors duration-150 hover:border-fg-soft peer-checked:border-fg peer-checked:bg-plate peer-checked:text-ink peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-plate ${
                 size === "lg" ? "min-h-16 text-lg" : "min-h-14 text-base"
               }`}
             >
@@ -47,7 +47,7 @@ export function Choices<T extends string>({
             </span>
             <span
               aria-hidden
-              className="pointer-events-none absolute -right-1.5 -top-1.5 hidden h-6 w-6 items-center justify-center rounded-full bg-asphalt text-paper ring-2 ring-paper peer-checked:flex"
+              className="pointer-events-none absolute -right-1.5 -top-1.5 hidden h-6 w-6 items-center justify-center rounded-full bg-void text-fg ring-2 ring-night peer-checked:flex"
             >
               <IconCheck className="h-3 w-3" />
             </span>
@@ -61,7 +61,7 @@ export function Choices<T extends string>({
 
 export function FieldError({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <p id={id} role="alert" className="mt-2 flex items-start gap-1.5 text-sm font-bold text-danger">
+    <p id={id} role="alert" className="mt-2 flex items-start gap-1.5 text-sm font-bold text-alert">
       <IconAlert className="mt-px h-4 w-4 shrink-0" />
       <span>{children}</span>
     </p>
@@ -84,13 +84,13 @@ export function TextField({
         id={id}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined}
-        className={`h-14 w-full rounded-xl border-2 bg-paper px-4 text-lg outline-none transition-colors placeholder:text-concrete focus:border-asphalt focus:ring-4 focus:ring-asphalt/10 ${
-          error ? "border-danger bg-danger/5" : "border-field"
+        className={`h-14 w-full rounded-xl border-2 bg-card px-4 text-lg outline-none transition-colors placeholder:text-mute focus:border-fg focus:ring-4 focus:ring-fg/10 ${
+          error ? "border-alert bg-alert/5" : "border-outline"
         }`}
         {...props}
       />
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 text-sm text-concrete">
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-mute">
           {hint}
         </p>
       )}
@@ -114,8 +114,8 @@ export function SelectField({
       <select
         id={id}
         aria-invalid={!!error}
-        className={`h-14 w-full appearance-none rounded-xl border-2 bg-paper bg-[length:14px] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 text-lg outline-none focus:border-asphalt focus:ring-4 focus:ring-asphalt/10 ${
-          error ? "border-danger bg-danger/5" : "border-field"
+        className={`h-14 w-full appearance-none rounded-xl border-2 bg-card bg-[length:14px] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 text-lg outline-none focus:border-fg focus:ring-4 focus:ring-fg/10 ${
+          error ? "border-alert bg-alert/5" : "border-outline"
         }`}
         style={{
           backgroundImage:
@@ -134,7 +134,7 @@ export function StepTitle({ children, sub }: { children: React.ReactNode; sub?: 
   return (
     <div className="mb-7">
       <h1 className="display text-4xl leading-[0.98] sm:text-5xl">{children}</h1>
-      {sub && <p className="mt-3 leading-snug text-asphalt-soft">{sub}</p>}
+      {sub && <p className="mt-3 leading-snug text-fg-soft">{sub}</p>}
     </div>
   );
 }

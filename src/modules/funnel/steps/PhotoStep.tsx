@@ -60,7 +60,7 @@ export function PhotoStep({
       <p className="mb-3 font-bold">Le più utili</p>
       <ul className="mb-7 flex flex-wrap gap-2">
         {SUGGESTED.map((s) => (
-          <li key={s} className="rounded-full bg-paper px-3.5 py-1.5 text-sm font-semibold ring-1 ring-line">
+          <li key={s} className="rounded-full bg-card px-3.5 py-1.5 text-sm font-semibold ring-1 ring-edge">
             {s}
           </li>
         ))}
@@ -70,15 +70,15 @@ export function PhotoStep({
         {photos.map((p) => (
           <div
             key={p.id}
-            className={`step-in relative aspect-square overflow-hidden rounded-xl bg-line ${p.state === "invalid" ? "ring-4 ring-danger" : ""}`}
+            className={`step-in relative aspect-square overflow-hidden rounded-xl bg-line ${p.state === "invalid" ? "ring-4 ring-alert" : ""}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- anteprima locale (blob:) */}
             <img src={p.url} alt="" className="h-full w-full object-cover" />
             {p.state === "saved" && (
-              <span className="absolute bottom-1.5 left-1.5 rounded-full bg-ok px-2 py-0.5 text-xs font-bold text-paper">Inviata</span>
+              <span className="absolute bottom-1.5 left-1.5 rounded-full bg-good px-2 py-0.5 text-xs font-bold text-fg">Inviata</span>
             )}
             {p.state === "invalid" && (
-              <span className="absolute inset-x-1 bottom-1 rounded bg-danger px-1.5 py-0.5 text-[11px] font-bold leading-tight text-paper">
+              <span className="absolute inset-x-1 bottom-1 rounded bg-alert px-1.5 py-0.5 text-[11px] font-bold leading-tight text-fg">
                 {p.message ?? "Non accettata"}
               </span>
             )}
@@ -89,7 +89,7 @@ export function PhotoStep({
                 URL.revokeObjectURL(p.url);
                 setPhotos((list) => list.filter((x) => x.id !== p.id));
               }}
-              className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-asphalt/85 text-lg leading-none text-paper"
+              className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-void/85 text-lg leading-none text-fg"
               aria-label="Rimuovi foto"
             >
               ×
@@ -104,7 +104,7 @@ export function PhotoStep({
               type="button"
               onClick={() => cameraRef.current?.click()}
               disabled={busy}
-              className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-asphalt bg-plate/10 font-bold text-asphalt transition-colors hover:bg-plate/25 ${
+              className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-fg bg-plate/10 font-bold text-fg transition-colors hover:bg-plate/25 ${
                 photos.length === 0 ? "col-span-3 min-h-28 sm:col-span-3" : "aspect-square"
               }`}
             >
@@ -115,7 +115,7 @@ export function PhotoStep({
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={busy}
-              className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-asphalt bg-paper font-bold text-asphalt transition-colors hover:bg-plate/25 ${
+              className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-fg bg-card font-bold text-fg transition-colors hover:bg-plate/25 ${
                 photos.length === 0 ? "col-span-3 min-h-20" : "aspect-square"
               }`}
             >
@@ -144,11 +144,11 @@ export function PhotoStep({
         aria-hidden
         onChange={(e) => onPick(e.target.files)}
       />
-      <p className="mt-3 text-sm text-concrete">
+      <p className="mt-3 text-sm text-mute">
         {photos.length}/{MAX_PHOTOS} foto
       </p>
       {error && (
-        <p role="alert" className="mt-3 font-semibold text-danger">
+        <p role="alert" className="mt-3 font-semibold text-alert">
           {error}
         </p>
       )}

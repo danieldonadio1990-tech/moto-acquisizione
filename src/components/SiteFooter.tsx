@@ -11,15 +11,15 @@ export function SiteFooter() {
   const email = isPlaceholder(CONTACTS.email) ? null : CONTACTS.email;
   const credits = photoCredits();
   return (
-    <footer className="border-t border-line bg-paper pb-28 md:pb-10">
+    <footer className="border-t border-edge bg-card pb-28 md:pb-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-start md:justify-between lg:px-8">
         <div>
           <BrandMark size="sm" />
-          <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-concrete">
+          <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-mute">
             Acquisto diretto di moto usate dai proprietari. {BRAND.area}.
           </p>
           {(company || vat) && (
-            <p className="mt-2 text-sm text-concrete">
+            <p className="mt-2 text-sm text-mute">
               {company}
               {company && vat ? ". " : ""}
               {vat ? `P.IVA ${vat}` : ""}
@@ -28,7 +28,7 @@ export function SiteFooter() {
         </div>
         {(contacts.whatsapp || contacts.phone || email) && (
           <div className="flex flex-col text-sm font-bold">
-            <p className="text-xs uppercase tracking-wider text-concrete">Contatti</p>
+            <p className="text-xs uppercase tracking-wider text-mute">Contatti</p>
             {contacts.phone && (
               <a href={contacts.phone.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
                 Telefono {contacts.phone.label}
@@ -70,7 +70,7 @@ export function SiteFooter() {
         </nav>
       </div>
       {credits.length > 0 && (
-        <div className="mx-auto max-w-6xl px-4 pb-6 text-xs text-concrete sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 pb-6 text-xs text-mute sm:px-6 lg:px-8">
           {credits.length > 0 && <p className="font-bold">Crediti fotografici</p>}
           <ul className="mt-1 space-y-0.5">
             {credits.map(({ id, credit }) => (

@@ -8,7 +8,7 @@ import { MobileMenu } from "./MobileMenu";
 /** Intestazione del sito: logo, CTA sempre visibile e, su smartphone, menu a tendina; da tablet in su i link sono in barra. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-edge bg-card/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
         <BrandMark size="sm" />
         <nav aria-label="Principale" className="flex items-center gap-2 sm:gap-5">

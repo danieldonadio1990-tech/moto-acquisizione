@@ -15,10 +15,10 @@ export default function CookiePage() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-10 md:py-16">
       <BrandMark />
-      <p className="label mt-10 text-concrete">Cookie</p>
+      <p className="label mt-10 text-mute">Cookie</p>
       <h1 className="display mt-2 text-5xl sm:text-6xl">Cookie e dati nel tuo browser</h1>
 
-      <div className="mt-8 space-y-8 text-base leading-relaxed text-asphalt-soft [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:uppercase [&_h2]:leading-none [&_h2]:text-asphalt">
+      <div className="mt-8 space-y-8 text-base leading-relaxed text-fg-soft [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:leading-tight [&_h2]:text-fg">
         <section>
           <h2>In breve</h2>
           <p>

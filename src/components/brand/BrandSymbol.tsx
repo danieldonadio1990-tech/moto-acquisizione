@@ -5,8 +5,8 @@ import { SYMBOL_ACCENT, SYMBOL_BODY, SYMBOL_VIEWBOX, SYMBOL_WHEEL } from "./symb
  *  - tone "light": per sfondi chiari (corpo grafite)   - tone "dark": per sfondi scuri (corpo bianco sporco)
  * I file di riferimento sono in public/brand/v2 (stesse forme); vedi docs/BRAND.md.
  */
-export function BrandSymbol({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
-  const body = tone === "dark" ? "var(--color-paper)" : "var(--color-asphalt)";
+export function BrandSymbol({ className = "" }: { tone?: "light" | "dark"; className?: string }) {
+  const body = "var(--color-fg)"; // segue il colore del testo
   return (
     <svg viewBox={SYMBOL_VIEWBOX} aria-hidden="true" focusable="false" className={className}>
       <path fill={body} fillRule="evenodd" d={SYMBOL_BODY} />

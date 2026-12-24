@@ -337,15 +337,15 @@ export function Funnel() {
     step === 3 ? (submitting ? "Invio…" : "Invia richiesta") : step === 4 ? (submitting ? "Carico le foto…" : "Invia le foto") : "Continua";
 
   return (
-    <div ref={topRef} className="flex min-h-dvh flex-col bg-chalk">
-      <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur">
+    <div ref={topRef} className="flex min-h-dvh flex-col bg-night">
+      <header className="sticky top-0 z-20 border-b border-edge bg-card/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-xl items-center justify-between gap-4 px-4">
           <BrandMark size="sm" />
           {!isDone && (
             <Link
               href="/"
               onClick={() => leadCreated && reset()}
-              className="flex min-h-11 items-center rounded-lg px-3 text-base font-bold text-concrete underline-offset-4 hover:text-asphalt hover:underline"
+              className="flex min-h-11 items-center rounded-lg px-3 text-base font-bold text-mute underline-offset-4 hover:text-fg hover:underline"
             >
               Esci
             </Link>
@@ -357,14 +357,14 @@ export function Funnel() {
               <span>
                 Passo {step + 1} di {STEPS.length}
               </span>
-              <span className="text-concrete">{STEPS[step]}</span>
+              <span className="text-mute">{STEPS[step]}</span>
             </p>
             <ol className="flex gap-1.5" aria-label={`Passo ${step + 1} di ${STEPS.length}: ${STEPS[step]}`}>
               {STEPS.map((s, i) => (
                 <li key={s} className="flex-1">
                   <span
                     className={`block h-2 rounded-full transition-colors duration-300 ${
-                      i < step ? "bg-asphalt" : i === step ? "bg-plate" : "bg-line"
+                      i < step ? "bg-void" : i === step ? "bg-plate" : "bg-line"
                     }`}
                   />
                   <span className="sr-only">{s}</span>
@@ -393,7 +393,7 @@ export function Funnel() {
         {/* honeypot anti-bot: invisibile agli utenti */}
         <input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
-        <div key={step} className="step-in rounded-3xl bg-paper p-5 shadow-sm ring-1 ring-line sm:p-8">
+        <div key={step} className="step-in rounded-3xl bg-card p-5 shadow-sm ring-1 ring-edge sm:p-8">
           {step === 0 && (
             <MotoStep moto={state.moto} errors={errors} onChange={(p) => update((s) => ({ moto: { ...s.moto, ...p } }))} />
           )}
@@ -427,7 +427,7 @@ export function Funnel() {
         </div>
 
         {!isDone && (
-          <div style={{ bottom: "var(--kb-inset, 0px)" }} className="fixed inset-x-0 z-20 border-t border-line bg-paper/95 shadow-[0_-6px_20px_rgba(32,37,43,0.10)] backdrop-blur">
+          <div style={{ bottom: "var(--kb-inset, 0px)" }} className="fixed inset-x-0 z-20 border-t border-edge bg-card/95 shadow-[0_-6px_20px_rgba(32,37,43,0.10)] backdrop-blur">
             <div className="mx-auto max-w-xl px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3">
               <div className="flex gap-3">
                 {canGoBack && (
@@ -449,7 +449,7 @@ export function Funnel() {
                   type="button"
                   onClick={skipPhotos}
                   disabled={submitting}
-                  className="mt-2 h-11 w-full text-sm font-bold text-gold underline underline-offset-4"
+                  className="mt-2 h-11 w-full text-sm font-bold text-plate underline underline-offset-4"
                 >
                   {hasWhatsapp() ? "Le mando dopo su WhatsApp" : "Invia senza foto"}
                 </button>
