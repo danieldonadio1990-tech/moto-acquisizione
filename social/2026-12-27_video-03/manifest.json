@@ -1,0 +1,11 @@
+{
+  "numero": 3,
+  "data_pubblicazione": "2026-12-27",
+  "oggetto_video": "VIDEO 3, 27/12/2026 - VIDEO",
+  "oggetto_altri": "VIDEO 3, 27/12/2026 - COPERTINA, STORIA E DIDASCALIA",
+  "titolo": "Quattro frasi su come si vende una moto: vero o falso?",
+  "link_bio": "https://compriamo-moto.it/?utm_source=instagram&utm_medium=social_bio&utm_campaign=reel_03",
+  "orario_di_prova": "domenica 19:30 (la domenica sera rende meno: valutare lunedì 13:00)",
+  "file_video": ["VIDEO3_video.mp4"],
+  "file_altri": ["VIDEO3_copertina.png", "VIDEO3_storia_esce_oggi.png", "VIDEO3_didascalia.txt"]
+}
