@@ -16,3 +16,6 @@ Decisioni del titolare, da rileggere prima di ogni video.
 - Ogni video produce sempre 4 file: video, copertina, storia «ESCE OGGI» (senza orario) e didascalia (che inizia con la prima riga fissa).
 - I 4 file vanno inviati per email a compriamo.moto.support@gmail.com, in un unico messaggio, SOLO dopo il consenso esplicito del titolare all'esportazione di quel video.
 - Nessuna pubblicazione su Instagram o TikTok senza consenso esplicito.
+- Formato dell'oggetto: «VIDEO N, GG/MM/AAAA» (video 2 = 26/12/2026, video 3 = 27/12/2026, un giorno in più per ogni video), seguito da « - VIDEO» oppure « - COPERTINA, STORIA E DIDASCALIA».
+- Il collegamento a Gmail accetta circa 7,5 MB di allegati per messaggio: invio in due email (1: video compresso a circa 1 Mbps, 2: copertina + storia + didascalia). L'originale del video resta consegnato in chat.
+- Inviato il 2026-12-25: VIDEO 2 (due email).
