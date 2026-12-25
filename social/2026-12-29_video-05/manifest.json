@@ -1,0 +1,11 @@
+{
+  "numero": 5,
+  "data_pubblicazione": "2026-12-29",
+  "oggetto_video": "VIDEO 5, 29/12/2026 - VIDEO",
+  "oggetto_altri": "VIDEO 5, 29/12/2026 - COPERTINA, STORIA E DIDASCALIA",
+  "titolo": "Cosa succede dopo che invii la scheda? Te lo spiego in un minuto",
+  "link_bio": "https://compriamo-moto.it/?utm_source=instagram&utm_medium=social_bio&utm_campaign=reel_05",
+  "orario_di_prova": "martedì alle 13:00 (oppure 19:30)",
+  "file_video": ["VIDEO5_video.mp4"],
+  "file_altri": ["VIDEO5_copertina.png", "VIDEO5_storia_esce_oggi.png", "VIDEO5_didascalia.txt"]
+}
