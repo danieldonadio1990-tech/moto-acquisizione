@@ -11,3 +11,8 @@ Decisioni del titolare, da rileggere prima di ogni video.
 - Contenuti ammessi: solo quelli di `src/config/home-content.ts`. Vietati: «gratis», prezzi, pagamento immediato, garanzie, recensioni, numeri di moto acquistate.
 - Link UTM: `?utm_source=instagram&utm_medium=social&utm_campaign=reel_NN`.
 - Pubblicazione solo dopo consenso esplicito del titolare.
+
+## Consegna di ogni video (regola permanente, dal 2026-12-25)
+- Ogni video produce sempre 4 file: video, copertina, storia «ESCE OGGI» (senza orario) e didascalia (che inizia con la prima riga fissa).
+- I 4 file vanno inviati per email a compriamo.moto.support@gmail.com, in un unico messaggio, SOLO dopo il consenso esplicito del titolare all'esportazione di quel video.
+- Nessuna pubblicazione su Instagram o TikTok senza consenso esplicito.
