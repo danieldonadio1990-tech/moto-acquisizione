@@ -183,3 +183,16 @@ select,
 textarea {
   scroll-margin-block: 8rem 11rem;
 }
+
+/* Area riservata: resta a fondo chiaro con testo scuro. Qui i colori "del testo" del sito scuro tornano scuri,
+   così anche i componenti condivisi (marchio, simbolo) si leggono. */
+.admin-light {
+  --color-fg: #15181b;
+  --color-fg-soft: #363c41;
+  --color-mute: #565c60;
+  --color-edge: #c3c8c1;
+  --color-outline: #6b7176;
+  color: #15181b;
+  color-scheme: light;
+  background: var(--color-chalk);
+}

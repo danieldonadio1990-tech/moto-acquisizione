@@ -20,7 +20,7 @@ async function UserBox() {
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <div className="min-h-dvh bg-chalk">
+    <div className="admin-light min-h-dvh bg-chalk">
       <header className="border-b border-line bg-paper">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
           <div className="flex items-center gap-5">
