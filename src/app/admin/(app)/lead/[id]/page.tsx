@@ -6,6 +6,7 @@ import { getLeadDetail } from "@/modules/leads/service";
 import { STATUS_LABELS } from "@/modules/leads/statuses";
 import { PRIORITY_LABELS } from "@/modules/buybox/match";
 import { whatsappLink } from "@/config/business";
+import { customerMailto, customerMessage } from "@/modules/admin/customer-message";
 import { canOfferManualRetry, emailNotificationsConfigured, MAX_ATTEMPTS, recentManualRetries } from "@/modules/notifications/new-lead";
 import { describeNotification } from "@/modules/notifications/status";
 import { notificationSenderInfo } from "@/modules/notifications/config";
@@ -85,10 +86,14 @@ async function LeadView({ params }: { params: PageProps<"/admin/lead/[id]">["par
   const purchased = lead.status === "purchased";
   const acceptedOffer = offers.find((o) => o.status === "accepted");
   const motoName = `${moto.brand} ${moto.model}${moto.displacement ? ` ${moto.displacement}` : ""}`;
-  const customerWhatsapp = whatsappLink(
-    `Ciao ${customer.firstName}, ti scrivo per la tua richiesta ${lead.code} (${motoName}).`,
-    customer.phone,
-  );
+  const messageInput = {
+    firstName: customer.firstName,
+    code: lead.code,
+    motoName,
+    // l'offerta in corso: la più recente ancora «proposta» (offers è ordinato dalla più recente)
+    offerAmount: acceptedOffer?.amount ?? offers.find((o) => o.status === "proposed")?.amount ?? null,
+  };
+  const customerWhatsapp = whatsappLink(customerMessage(messageInput), customer.phone);
 
   const notificationsConfigured = emailNotificationsConfigured();
   const notification = describeNotification(lead, formatDateTime, MAX_ATTEMPTS, notificationsConfigured);
@@ -237,7 +242,7 @@ async function LeadView({ params }: { params: PageProps<"/admin/lead/[id]">["par
               <a href={`tel:${customer.phone}`} className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-bold ring-1 ring-line">
                 Chiama
               </a>
-              <a href={`mailto:${customer.email}`} className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-bold ring-1 ring-line">
+              <a href={customerMailto(customer.email, messageInput)} className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-bold ring-1 ring-line">
                 Email
               </a>
             </div>
