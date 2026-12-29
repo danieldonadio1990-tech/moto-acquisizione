@@ -5,8 +5,8 @@ import { requireAdmin } from "@/modules/admin/auth";
 import { getLeadDetail } from "@/modules/leads/service";
 import { STATUS_LABELS } from "@/modules/leads/statuses";
 import { PRIORITY_LABELS } from "@/modules/buybox/match";
-import { whatsappLink } from "@/config/business";
-import { customerMailto, customerMessage } from "@/modules/admin/customer-message";
+import { BRAND, whatsappLink } from "@/config/business";
+import { customerMailto, MESSAGE_KINDS, messageFor } from "@/modules/admin/customer-message";
 import { canOfferManualRetry, emailNotificationsConfigured, MAX_ATTEMPTS, recentManualRetries } from "@/modules/notifications/new-lead";
 import { describeNotification } from "@/modules/notifications/status";
 import { notificationSenderInfo } from "@/modules/notifications/config";
@@ -93,7 +93,11 @@ async function LeadView({ params }: { params: PageProps<"/admin/lead/[id]">["par
     // l'offerta in corso: la più recente ancora «proposta» (offers è ordinato dalla più recente)
     offerAmount: acceptedOffer?.amount ?? offers.find((o) => o.status === "proposed")?.amount ?? null,
   };
-  const customerWhatsapp = whatsappLink(customerMessage(messageInput), customer.phone);
+  const kindLinks = MESSAGE_KINDS.map((k) => ({
+    ...k,
+    whatsapp: whatsappLink(messageFor(k.id, messageInput, BRAND.area), customer.phone),
+    mailto: customerMailto(customer.email, messageInput, k.id, BRAND.area),
+  }));
 
   const notificationsConfigured = emailNotificationsConfigured();
   const notification = describeNotification(lead, formatDateTime, MAX_ATTEMPTS, notificationsConfigured);
@@ -229,22 +233,35 @@ async function LeadView({ params }: { params: PageProps<"/admin/lead/[id]">["par
               ]}
             />
             <div className="mt-5 flex flex-wrap gap-2">
-              {customerWhatsapp && (
-                <a
-                  href={customerWhatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center rounded-lg bg-ok px-4 text-sm font-bold text-paper"
-                >
-                  Scrivi su WhatsApp
-                </a>
-              )}
               <a href={`tel:${customer.phone}`} className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-bold ring-1 ring-line">
                 Chiama
               </a>
-              <a href={customerMailto(customer.email, messageInput)} className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-bold ring-1 ring-line">
-                Email
-              </a>
+            </div>
+            <div className="mt-5">
+              <p className="text-sm font-bold">Scegli il messaggio da inviare</p>
+              <p className="mt-0.5 text-xs text-concrete">Il testo si apre già scritto e lo puoi modificare prima di inviarlo.</p>
+              <ul className="mt-3 divide-y divide-line rounded-lg ring-1 ring-line">
+                {kindLinks.map((k) => (
+                  <li key={k.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
+                    <span className="text-sm font-semibold">{k.label}</span>
+                    <span className="flex gap-2">
+                      {k.whatsapp && (
+                        <a
+                          href={k.whatsapp}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-9 items-center rounded-lg bg-ok px-3 text-sm font-bold text-paper"
+                        >
+                          WhatsApp
+                        </a>
+                      )}
+                      <a href={k.mailto} className="inline-flex h-9 items-center rounded-lg px-3 text-sm font-bold ring-1 ring-line">
+                        Email
+                      </a>
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
             {(lead.utmSource || lead.utmCampaign) && (
               <p className="mt-4 text-xs text-concrete">
