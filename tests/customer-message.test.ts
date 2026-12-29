@@ -26,21 +26,18 @@ test("mailto: oggetto e testo precompilati e codificati", () => {
   assert.match(decodeURIComponent(u.split("&body=")[1]), /1\.000 €[\s\S]*A presto,\nCompriamo Moto$/);
 });
 
-test("messaggi di rifiuto: gentili, con il motivo giusto, senza «non ha valore», importi o promesse", () => {
-  const value = messageFor("no-value", base);
-  const far = messageFor("too-far", base);
-  assert.match(value, /^Ciao Marco, ti scriviamo in merito alla richiesta AB12CD \(Honda SH 125\)/);
-  assert.match(value, /non siamo in grado di formulare un'offerta/);
-  assert.match(far, /fuori dalla zona in cui operiamo \(Milano e provincia\)/);
-  for (const m of [value, far]) {
-    assert.doesNotMatch(m, /non ha valore|vale poco|€|gratis|garant|\[|\]/i);
-    assert.match(m, /Grazie e buona giornata\./);
-  }
+test("rifiuto unico: elenca i motivi in generale, senza indicare quello del caso né giudicare la moto", () => {
+  const m = messageFor("decline", base);
+  assert.match(m, /^Ciao Marco, ti scriviamo in merito alla richiesta AB12CD \(Honda SH 125\)/);
+  assert.match(m, /non siamo in grado di formulare un'offerta/);
+  assert.match(m, /tra cui la zona in cui operiamo \(Milano e provincia\), il valore di mercato, le condizioni, l'anno e i chilometri/);
+  assert.doesNotMatch(m, /non ha valore|vale poco|fuori dalla zona|€|gratis|garant|\[|\]/i);
+  assert.match(m, /Grazie e buona giornata\./);
 });
 
-test("tre messaggi scelti dal back office; l'email usa quello scelto", () => {
-  assert.deepEqual(MESSAGE_KINDS.map((k) => k.id), ["offer", "no-value", "too-far"]);
-  const u = customerMailto("a@b.it", base, "too-far");
-  assert.match(decodeURIComponent(u.split("&body=")[1]), /fuori dalla zona[\s\S]*A presto,\nCompriamo Moto$/);
+test("due messaggi scelti dal back office; l'email usa quello scelto", () => {
+  assert.deepEqual(MESSAGE_KINDS.map((k) => k.id), ["offer", "decline"]);
+  const u = customerMailto("a@b.it", base, "decline");
+  assert.match(decodeURIComponent(u.split("&body=")[1]), /non siamo in grado[\s\S]*A presto,\nCompriamo Moto$/);
   assert.equal(messageFor("offer", { ...base, offerAmount: 500 }), customerMessage({ ...base, offerAmount: 500 }));
 });

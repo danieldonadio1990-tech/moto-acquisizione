@@ -33,32 +33,28 @@ export function customerMessage(i: CustomerMessageInput): string {
 /** Tipi di messaggio tra cui scegliere dal back office. */
 export const MESSAGE_KINDS = [
   { id: "offer", label: "Offerta e appuntamento" },
-  { id: "no-value", label: "Non la ritiriamo (valore)" },
-  { id: "too-far", label: "Non la ritiriamo (zona)" },
+  { id: "decline", label: "Non la ritiriamo" },
 ] as const;
 export type MessageKind = (typeof MESSAGE_KINDS)[number]["id"];
 
 /**
- * Risposte di rifiuto: gentili, senza giudicare la moto («non ha valore» non si scrive mai) e senza inventare motivi.
- * Per la zona: si opera a Milano e provincia (fatto confermato).
+ * Rifiuto unico: elenca i motivi per cui in generale una moto non viene ritirata, senza dire quale vale per il caso
+ * (nessun giudizio sulla moto: «non ha valore» non si scrive mai). Zona: si opera a Milano e provincia (fatto confermato).
  */
-function declineMessage(i: CustomerMessageInput, kind: "no-value" | "too-far", area: string): string {
+function declineMessage(i: CustomerMessageInput, area: string): string {
   const name = clean(i.firstName);
   const hello = name ? `Ciao ${name},` : "Ciao,";
-  const intro = `${hello} ti scriviamo in merito alla richiesta ${clean(i.code)} (${clean(i.motoName)}) che ci hai inviato su Compriamo Moto. Grazie per averci scelto.`;
-  const reason =
-    kind === "no-value"
-      ? "Dopo aver valutato i dati e le foto, purtroppo per questa moto non siamo in grado di formulare un'offerta di acquisto: non rientra tra quelle che al momento acquistiamo."
-      : `Purtroppo la tua moto si trova fuori dalla zona in cui operiamo (${area}), quindi non possiamo ritirarla.`;
-  const close =
-    kind === "no-value"
-      ? "Se in futuro hai un'altra moto da vendere, o se cambiano le condizioni di questa, scrivici pure: valutiamo volentieri."
-      : "Se hai un'altra moto da vendere in zona, o se la sposti nella nostra area, scrivici pure: valutiamo volentieri.";
-  return [intro, reason, close, "Grazie e buona giornata."].join("\n\n");
+  return [
+    `${hello} ti scriviamo in merito alla richiesta ${clean(i.code)} (${clean(i.motoName)}) che ci hai inviato su Compriamo Moto. Grazie per averci scelto.`,
+    "Dopo aver valutato i dati e le foto, purtroppo per questa moto non siamo in grado di formulare un'offerta di acquisto.",
+    `Non ritiriamo ogni moto: la decisione dipende da vari fattori, tra cui la zona in cui operiamo (${area}), il valore di mercato, le condizioni, l'anno e i chilometri del mezzo.`,
+    "Se in futuro hai un'altra moto da vendere, o se cambiano le condizioni di questa, scrivici pure: valutiamo volentieri.",
+    "Grazie e buona giornata.",
+  ].join("\n\n");
 }
 
 export function messageFor(kind: MessageKind, i: CustomerMessageInput, area = "Milano e provincia"): string {
-  return kind === "offer" ? customerMessage(i) : declineMessage(i, kind, area);
+  return kind === "offer" ? customerMessage(i) : declineMessage(i, area);
 }
 
 export function customerEmailSubject(code: string): string {
