@@ -24,7 +24,7 @@ const display = localFont({
 
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
-  title: { default: `${BRAND.tagline} | ${BRAND.name}`, template: `%s | ${BRAND.name}` },
+  title: { default: `${BRAND.name} | ${BRAND.tagline}`, template: `%s | ${BRAND.name}` },
   description: BRAND.description,
   applicationName: BRAND.name,
   alternates: { canonical: "/" },
@@ -32,11 +32,11 @@ export const metadata: Metadata = {
     type: "website",
     locale: "it_IT",
     siteName: BRAND.name,
-    title: `${BRAND.tagline} | ${BRAND.name}`,
+    title: `${BRAND.name} | ${BRAND.tagline}`,
     description: BRAND.description,
     url: "/",
   },
-  twitter: { card: "summary_large_image", title: `${BRAND.tagline} | ${BRAND.name}`, description: BRAND.description },
+  twitter: { card: "summary_large_image", title: `${BRAND.name} | ${BRAND.tagline}`, description: BRAND.description },
   robots: indexingEnabled() ? { index: true, follow: true } : { index: false, follow: false },
   formatDetection: { telephone: false },
   // verifica di proprietà su Google Search Console (valore pubblico, non è un segreto)

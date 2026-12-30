@@ -20,9 +20,9 @@ export const BRAND = {
   /** Area servita, mostrata nei testi */
   area: "Milano e provincia",
   /** Testo usato in titolo e descrizione per i motori di ricerca e la condivisione */
-  tagline: "Vendere la moto a Milano: acquisto diretto",
+  tagline: "Vendi la tua moto usata a Milano, acquisto diretto",
   description:
-    "Compriamo moto usate direttamente dai proprietari a Milano e provincia. Niente annunci: raccontaci della tua moto e ricevi una nostra proposta d'acquisto.",
+    "Compriamo Moto acquista moto usate direttamente dai proprietari a Milano e provincia. Niente annunci: compili la scheda e ricevi una nostra proposta d'acquisto, risposta entro 24-48 ore.",
 } as const;
 
 export const CONTACTS = {
