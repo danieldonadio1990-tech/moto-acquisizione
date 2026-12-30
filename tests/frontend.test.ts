@@ -320,12 +320,14 @@ test("modulo e conferma: CTA, modello di acquisto diretto e cosa succede dopo, s
 });
 
 test("SEO: titolo, descrizione e dati strutturati nuovi; FAQ strutturate; indicizzazione accesa con la privacy definitiva", () => {
-  assert.match(BRAND.tagline, /Vendere la moto a Milano/);
-  assert.match(BRAND.description, /Compriamo moto usate direttamente dai proprietari a Milano e provincia/);
+  assert.match(BRAND.tagline, /moto usata a Milano/);
+  assert.match(BRAND.description, /acquista moto usate direttamente dai proprietari a Milano e provincia/);
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /<OrganizationJsonLd \/>/);
   const layout = readFileSync("src/components/OrganizationJsonLd.tsx", "utf8");
   assert.match(layout, /application\/ld\+json/);
   assert.match(layout, /"@type": "Organization"/);
+  assert.match(layout, /"@type": "WebSite"/);
+  assert.match(layout, /"@type": "Service"/);
   assert.doesNotMatch(layout, /LocalBusiness|PostalAddress|streetAddress/);
   assert.match(readFileSync("src/app/opengraph-image.alt.txt", "utf8"), /La tua moto, la acquistiamo noi/);
   const faq = readFileSync("src/components/FaqJsonLd.tsx", "utf8");

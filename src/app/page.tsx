@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ResponsivePhoto, SitePhoto, hasPhoto } from "@/components/SitePhoto";
@@ -10,6 +11,7 @@ import { ADVANTAGE_ICONS } from "@/components/AdvantageIcons";
 import { BrandSymbol } from "@/components/brand/BrandSymbol";
 import { btnPrimary } from "@/components/buttons";
 import { contactLinks } from "@/config/business";
+import { BRAND_PAGES } from "@/config/seo-pages";
 import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { ADVANTAGES, AREA, FAQ, HERO, RESPONSE_TIME, STEPS, TRANSPARENCY, WHO_BUYS } from "@/config/home-content";
 
@@ -232,6 +234,24 @@ export default function Home() {
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* 6b · MARCHE: link interni alle pagine per marca */}
+        <section className="bg-night" aria-labelledby="marche-titolo">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+            <h2 id="marche-titolo" className="display text-3xl sm:text-4xl">
+              Vendi la tua moto a Milano, di qualsiasi marca.
+            </h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {BRAND_PAGES.map((b) => (
+                <li key={b.slug}>
+                  <Link href={`/vendi-moto-milano/${b.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-outline px-4 text-sm font-bold hover:border-fg">
+                    Vendi {b.brand}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
