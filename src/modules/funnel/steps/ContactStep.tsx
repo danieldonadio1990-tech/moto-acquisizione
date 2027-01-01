@@ -3,17 +3,9 @@ import { MARKETING_CONSENT_TEXT } from "@/modules/marketing/text";
 import Link from "next/link";
 import { Choices, FieldError, StepTitle, TextField } from "../ui";
 import type { FunnelState } from "../state";
+import { COMUNI_LOMBARDIA } from "@/modules/leads/comuni-lombardia";
 
 type Contact = FunnelState["contact"];
-
-/** Comuni principali della Città metropolitana di Milano (solo suggerimenti, il campo è libero). */
-const COMUNI = [
-  "Milano", "Sesto San Giovanni", "Cinisello Balsamo", "Legnano", "Rho", "Cologno Monzese",
-  "Paderno Dugnano", "Rozzano", "San Giuliano Milanese", "Pioltello", "Bollate", "Segrate",
-  "Corsico", "Abbiategrasso", "Cernusco sul Naviglio", "San Donato Milanese", "Bresso",
-  "Garbagnate Milanese", "Magenta", "Parabiago", "Buccinasco", "Opera", "Peschiera Borromeo",
-  "Trezzano sul Naviglio", "Senago", "Cormano", "Novate Milanese", "Assago", "Melzo", "Gorgonzola",
-];
 
 export function ContactStep({
   contact,
@@ -75,7 +67,7 @@ export function ContactStep({
           error={errors.city}
         />
         <datalist id="comuni">
-          {COMUNI.map((c) => (
+          {COMUNI_LOMBARDIA.map((c) => (
             <option key={c} value={c} />
           ))}
         </datalist>

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MIN_YEAR, maxYear, OTHER_MODEL_ID } from "@/modules/catalog";
+import { isLombardia, outOfAreaMessage } from "./service-area";
 
 /** Validazione condivisa tra form (client) e API (server). */
 
@@ -69,7 +70,10 @@ export const contactStepSchema = z.object({
       return n;
     }),
   email: z.string().trim().toLowerCase().email("Email non valida").max(120),
-  city: trimmed(80),
+  /** Solo comuni della Lombardia: vedi service-area.ts */
+  city: trimmed(80).superRefine((v, ctx) => {
+    if (v && !isLombardia(v)) ctx.addIssue({ code: "custom", message: outOfAreaMessage(v) });
+  }),
   preferredContact: z.enum(["whatsapp", "phone", "email"]),
   privacyConsent: z.literal(true, { error: "Conferma di aver letto l'informativa privacy" }),
   /** Consenso marketing: FACOLTATIVO, mai preselezionato. Assente o false = non acconsente; l'invio della richiesta non ne dipende. */
