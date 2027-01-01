@@ -28,7 +28,7 @@ export function SiteHeader() {
             event="cta_click"
             label="header"
             ariaLabel="Vendi la tua moto"
-            className={`${btnPrimarySm} inline-flex whitespace-nowrap`}
+            className={`${btnPrimarySm} inline-flex whitespace-nowrap max-sm:px-4`}
           >
             <span className="sm:hidden">Vendi</span>
             <span className="hidden sm:inline">Vendi la tua moto</span>

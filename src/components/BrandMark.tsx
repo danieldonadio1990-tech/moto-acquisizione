@@ -21,12 +21,12 @@ export function BrandMark({
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
-  const sym = size === "sm" ? "w-12 sm:w-14" : size === "lg" ? "w-20 sm:w-24" : "w-14 sm:w-16";
-  const text = size === "sm" ? "text-[1.25rem] sm:text-[1.4rem]" : size === "lg" ? "text-4xl sm:text-5xl" : "text-[1.5rem] sm:text-[1.7rem]";
+  const sym = size === "sm" ? "w-10 min-[400px]:w-12 sm:w-14" : size === "lg" ? "w-20 sm:w-24" : "w-14 sm:w-16";
+  const text = size === "sm" ? "text-[1.05rem] min-[400px]:text-[1.2rem] sm:text-[1.4rem]" : size === "lg" ? "text-4xl sm:text-5xl" : "text-[1.5rem] sm:text-[1.7rem]";
   const first = tone === "dark" ? "text-fg" : "text-fg";
   const second = tone === "dark" ? "text-plate" : "text-plate";
   const mark = (
-    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap max-sm:gap-2 ${className}`}>
       <BrandSymbol tone={tone} className={`${sym} h-auto shrink-0`} />
       <span className={`display ${text} leading-none tracking-[0.02em]`}>
         <span className={first}>Compriamo</span> <span className={second}>Moto</span>

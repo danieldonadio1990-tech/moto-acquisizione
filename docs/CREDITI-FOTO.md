@@ -1,5 +1,8 @@
 # Registro delle fotografie (fonte e licenza)
 
+**Dal 2027-01-01 il sito usa solo foto proprie** (`public/photos/garage-*.webp`): scooter dell'azienda fotografati dal titolare, sfondo
+sostituito con uno neutro. Nessun credito di terzi. Le sezioni sulle immagini generate qui sotto sono storico.
+
 Da compilare per **ogni** fotografia pubblicata. Una foto senza riga completa in questa tabella non va pubblicata.
 
 | Chiave | File | Soggetto | Autore | Fonte (link alla pagina di origine) | Licenza | Credito mostrato nel sito | Verificata il / da |
@@ -45,7 +48,7 @@ Uso commerciale degli output: **confermato dal committente il 2026-12-20** (i te
 | Chiave | File | Formato | Note |
 |---|---|---|---|
 | `hero` | `public/photos/hero.webp` | 1600×1200 (4:3) | ritaglio a destra dell'originale 16:9 (1672×941) e ingrandimento a 1600×1200 |
-| `hero_mobile` | `public/photos/hero-mobile.webp` | 1080×1350 (4:5) | ridimensionata dall'originale 1122×1402 |
+| `hero_mobile` | `public/photos/ig-hero.webp` | 1080×1350 (4:5) | render 3D dalla Libreria 3D Compriamo Moto (solo smartphone) |
 | `moto_1` | `public/photos/moto-1.webp` | 1200×1500 (4:5) | sostituita il 2026-12-20: la prima versione mostrava una moto diversa dalle altre |
 | `moto_2` | `public/photos/moto-2.webp` | 1200×1500 (4:5) | ridimensionata dall'originale |
 | `dettaglio` | `public/photos/dettaglio.webp` | 1200×1500 (4:5) | ridimensionata dall'originale |
