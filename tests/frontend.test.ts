@@ -141,7 +141,7 @@ test("home: posizionamento di acquisto diretto, CTA e sezioni previste, senza pr
   assert.match(home, /Niente annunci, niente ricerca di acquirenti\. Raccontaci della tua moto e ricevi una nostra proposta d'acquisto\./);
   assert.match(home, /Acquisto diretto di moto usate · \$\{AREA\}/);
   assert.match(home, /Vendi la tua moto/);
-  assert.match(home, /Risposta entro \$\{RESPONSE_TIME\} · \$\{AREA\}/);
+  assert.match(home, /Solo \$\{AREA\} · Risposta entro \$\{RESPONSE_TIME\}/);
   assert.match(home, /RESPONSE_TIME = "24-48 ore"/);
   for (const s of ["Raccontaci la tua moto", "Ricevi la nostra proposta", "Concludiamo l'acquisto"]) assert.ok(home.includes(s), s);
   for (const s of ["Un solo interlocutore", "Nessun annuncio da pubblicare", "Nessuna ricerca di acquirenti", "Valuti la proposta prima di decidere", "Trattativa diretta"]) assert.ok(home.includes(s), s);
@@ -165,7 +165,7 @@ test("home: posizionamento di acquisto diretto, CTA e sezioni previste, senza pr
 test("immagini: nessuna illustrazione disegnata; i file indicati esistono e le immagini generate sono dichiarate", () => {
   const cfg = readFileSync("src/config/images.ts", "utf8");
   // ogni slot con src è una foto con credito oppure un'immagine generata dichiarata
-  for (const m of cfg.matchAll(/\b(\w+):\s*\{([^}]*src:\s*"[^"]+"[^}]*)\}/g)) assert.match(m[2], /generated:\s*true|credit:/, `${m[1]}: né credito né dichiarazione`);
+  for (const m of cfg.matchAll(/\b(\w+):\s*\{([^}]*src:\s*"[^"]+"[^}]*)\}/g)) assert.match(m[2], /generated:\s*true|own:\s*true|credit:/, `${m[1]}: né credito né dichiarazione`);
   for (const m of cfg.matchAll(/src:\s*"([^"]+)"/g)) assert.ok(statSync(path.join("public", m[1])).isFile(), `manca ${m[1]}`);
   assert.throws(() => statSync("src/components/illustrations.tsx"), "le illustrazioni degli scooter non devono più esistere");
   const offenders = sources("src").filter((f) => /UrbanScene|<Scooter|illustrations/.test(readFileSync(f, "utf8")));
@@ -180,7 +180,7 @@ test("immagini: una hero generata richiede file ad alta risoluzione, flag genera
   const hero = cfg.match(/hero:\s*\{([^}]*)\}/)![1];
   const src = hero.match(/src:\s*"([^"]+)"/);
   if (src) {
-    assert.match(hero, /generated:\s*true/, "hero con src: se non è una foto vera deve essere generated: true");
+    assert.match(hero, /(generated|own):\s*true/, "hero con src: se non è una foto vera deve essere generated: true");
     assert.ok(statSync(path.join("public", src[1])).size > 30_000, "file troppo piccolo: non usare anteprime");
     assert.ok(Number(hero.match(/width:\s*(\d+)/)![1]) >= 1600);
     assert.doesNotMatch(hero, /Milano/, "l'alt di un'immagine generata non deve citare un luogo reale");
@@ -191,7 +191,7 @@ test("immagini: una hero generata richiede file ad alta risoluzione, flag genera
     const s = line.match(/src:\s*"([^"]+)"/);
     if (!s) continue;
     assert.ok(statSync(path.join("public", s[1])).size > 30_000, `${id}: file troppo piccolo`);
-    assert.match(line, /generated:\s*true/, `${id}: immagine generata da dichiarare`);
+    assert.match(line, /(generated|own):\s*true/, `${id}: immagine generata da dichiarare`);
     assert.doesNotMatch(line, /Milano/, id);
   }
 });
@@ -389,7 +389,7 @@ test("hero: desktop con testo a sinistra e immagine a destra (pannello di marca 
   assert.match(home, /md:order-last/, "la figura sta a destra da tablet in su");
   assert.match(home, /<BrandSymbol tone="dark"/, "senza foto il pannello usa il simbolo originale del marchio");
   assert.match(home, /md:aspect-\[4\/3\]/, "stessa cornice con e senza foto");
-  assert.match(home, /calc\(100svh-64px-310px\)/, "su smartphone la foto occupa lo spazio che resta dopo il testo");
+  assert.match(home, /calc\(100svh-64px-376px\)/, "su smartphone la foto occupa lo spazio che resta dopo il testo");
   assert.match(home, /order-3 mt-4 md:order-4/, "su smartphone il pulsante viene subito dopo il titolo");
   assert.match(readFileSync("src/config/images.ts", "utf8"), /hero:\s*\{[^}]*width: 1600, height: 1200/);
 });

@@ -33,20 +33,22 @@ export type SiteImage = {
    * riporta diciture sulle immagini generate. Mai per rappresentare un modello specifico.
    */
   generated?: boolean;
+  /** true per una foto scattata dall'azienda ai propri mezzi (sfondo sostituito): nessun credito di terzi da mostrare. */
+  own?: boolean;
 };
 
 export const IMAGES = {
-  /** Hero desktop/tablet: grande fotografia della moto a destra del testo, cornice 4:3. Moto intera, luce naturale. 1600 x 1200 px. */
-  hero: { src: "/photos/hero.webp", alt: "Moto naked grafite parcheggiata davanti a un palazzo in pietra chiara, ripresa di tre quarti con luce naturale", width: 1600, height: 1200, focal: "50% 60%", generated: true },
-  /** Hero smartphone (verticale, 4:5): la moto al centro, spazio libero in basso. 1080 x 1350 px. Se manca si usa `hero` ritagliata. */
-  hero_mobile: { src: "/photos/hero-mobile.webp", alt: "Moto naked grafite parcheggiata davanti a un palazzo in pietra chiara, ripresa di tre quarti con luce naturale", width: 1080, height: 1350, focal: "50% 60%", generated: true },
-  /** Fotografie editoriali di motociclette, verticali (4:5): moto intera o di tre quarti. 1200 x 1500 px. */
-  moto_1: { src: "/photos/moto-1.webp", alt: "Motocicletta ripresa di tre quarti", width: 1200, height: 1500, focal: "50% 55%", generated: true },
-  moto_2: { src: "/photos/moto-2.webp", alt: "Motocicletta ripresa di lato", width: 1200, height: 1500, focal: "50% 55%", generated: true },
-  /** Consegna della moto: due persone vicino a una moto (volti non riconoscibili o con liberatoria). 1200 x 900 px (4:3). */
-  consegna: { src: "/photos/consegna.webp", alt: "Consegna delle chiavi di una moto tra due persone, davanti alla moto", width: 1200, height: 900, generated: true },
-  /** Dettaglio meccanico (motore, cerchio, manubrio), verticale (4:5). 1200 x 1500 px. */
-  dettaglio: { src: "/photos/dettaglio.webp", alt: "Dettaglio meccanico di una motocicletta", width: 1200, height: 1500, focal: "50% 50%", generated: true },
+  /** Hero desktop/tablet, cornice 4:3. 1600 x 1200 px. */
+  hero: { src: "/photos/garage-hero.webp", alt: "Sei scooter usati in fila, neri, grigi e uno blu", width: 1600, height: 1200, focal: "50% 60%", own: true },
+  /** Hero smartphone (verticale, 4:5): scooter in basso, spazio libero in alto per il titolo. 1080 x 1350 px. */
+  hero_mobile: { src: "/photos/garage-hero-mobile.webp", alt: "Quattro scooter usati: due neri, uno blu e uno grigio", width: 1080, height: 1350, focal: "50% 100%", own: true },
+  /** Scooter singoli, verticali (4:5). 1200 x 1500 px. */
+  moto_1: { src: "/photos/garage-1.webp", alt: "Scooter bianco con sella rossa, ripreso di tre quarti", width: 1200, height: 1500, focal: "50% 55%", own: true },
+  moto_2: { src: "/photos/garage-2.webp", alt: "Scooter blu e nero, ripreso di tre quarti", width: 1200, height: 1500, focal: "50% 55%", own: true },
+  /** Sezione «Prima di accettare»: due scooter affiancati, 4:3. 1200 x 900 px. */
+  consegna: { src: "/photos/garage-coppia.webp", alt: "Due scooter grigi usati, uno accanto all'altro", width: 1200, height: 900, own: true },
+  /** Dettaglio, verticale (4:5). 1200 x 1500 px. */
+  dettaglio: { src: "/photos/garage-dettaglio.webp", alt: "Dettaglio del faro anteriore di uno scooter", width: 1200, height: 1500, focal: "50% 50%", own: true },
 } as const satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof IMAGES;

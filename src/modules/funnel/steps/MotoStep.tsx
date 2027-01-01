@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { listBrands, listModels, getModel, maxYear, MIN_YEAR, OTHER_MODEL_ID } from "@/modules/catalog";
+import { AREA } from "@/config/home-content";
+import { IconPin } from "@/components/Icons";
 import { Choices, SelectField, StepTitle, TextField } from "../ui";
 import { OTHER_BRAND, type FunnelState } from "../state";
 
@@ -62,11 +64,19 @@ export function MotoStep({
   return (
     <>
       <StepTitle sub="Stai scrivendo direttamente a Compriamo Moto, che acquista la moto: la richiesta non passa da intermediari.">Che moto hai?</StepTitle>
+      {/* la zona si legge subito, prima di compilare */}
+      <p className="-mt-2 mb-6 flex items-start gap-2.5 rounded-xl border-2 border-plate px-3.5 py-2.5 leading-snug">
+        <IconPin className="mt-0.5 h-5 w-5 shrink-0 text-plate" />
+        <span>
+          <strong className="text-plate">Acquistiamo solo a {AREA}.</strong> Se la moto è altrove non possiamo valutarla.
+        </span>
+      </p>
       <div className="space-y-8">
         <Choices
           legend="Marca"
           name="brand"
           columns={2}
+          compact
           value={brandChoice}
           options={[...brands.map((b) => ({ value: b, label: b })), { value: OTHER_CHOICE, label: "Altro" }]}
           onChange={(v) => setBrand(v === OTHER_CHOICE ? OTHER_BRAND : v)}

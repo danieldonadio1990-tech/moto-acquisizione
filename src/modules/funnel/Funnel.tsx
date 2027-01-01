@@ -352,19 +352,19 @@ export function Funnel() {
           )}
         </div>
         {!isDone && (
-          <div className="mx-auto max-w-xl px-4 pb-3">
-            <p className="mb-2 flex items-baseline justify-between text-sm font-bold">
+          <div className="mx-auto max-w-xl px-4 pb-3 max-md:flex max-md:items-center max-md:gap-3">
+            <p className="mb-2 flex items-baseline justify-between text-sm font-bold max-md:mb-0 max-md:shrink-0 max-md:gap-2">
               <span>
                 Passo {step + 1} di {STEPS.length}
               </span>
               <span className="text-mute">{STEPS[step]}</span>
             </p>
-            <ol className="flex gap-1.5" aria-label={`Passo ${step + 1} di ${STEPS.length}: ${STEPS[step]}`}>
+            <ol className="flex gap-1.5 max-md:flex-1" aria-label={`Passo ${step + 1} di ${STEPS.length}: ${STEPS[step]}`}>
               {STEPS.map((s, i) => (
                 <li key={s} className="flex-1">
                   <span
                     className={`block h-2 rounded-full transition-colors duration-300 ${
-                      i < step ? "bg-void" : i === step ? "bg-plate" : "bg-line"
+                      i < step ? "bg-void max-md:bg-plate" : i === step ? "bg-plate" : "bg-line max-md:bg-edge"
                     }`}
                   />
                   <span className="sr-only">{s}</span>
@@ -376,7 +376,7 @@ export function Funnel() {
       </header>
 
       <form
-        className={`mx-auto w-full max-w-xl flex-1 px-4 pt-6 ${isDone ? "pb-12" : step === 4 ? "pb-56" : "pb-40"}`}
+        className={`mx-auto w-full max-w-xl flex-1 px-4 pt-6 max-md:px-0 max-md:pt-0 ${isDone ? "pb-12" : step === 4 ? "pb-56" : "pb-40"}`}
         onSubmit={(e) => {
           e.preventDefault();
           if (!submitting) next();
@@ -393,7 +393,7 @@ export function Funnel() {
         {/* honeypot anti-bot: invisibile agli utenti */}
         <input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
-        <div key={step} className="step-in rounded-3xl bg-card p-5 shadow-sm ring-1 ring-edge sm:p-8">
+        <div key={step} className="step-in rounded-3xl bg-card p-5 shadow-sm ring-1 ring-edge sm:p-8 max-md:rounded-none max-md:bg-transparent max-md:px-4 max-md:pt-5 max-md:shadow-none max-md:ring-0">
           {step === 0 && (
             <MotoStep moto={state.moto} errors={errors} onChange={(p) => update((s) => ({ moto: { ...s.moto, ...p } }))} />
           )}

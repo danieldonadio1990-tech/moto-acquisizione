@@ -19,6 +19,12 @@ export const IconKey = ({ className }: { className?: string }) => (
     <path d="M11 12.5 20 4M16.5 7.5l2.5 2.5M14 10l2 2" />
   </svg>
 );
+export const IconPin = ({ className }: { className?: string }) => (
+  <svg {...base} strokeWidth={2.5} className={className}>
+    <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" />
+    <circle cx="12" cy="9.5" r="2.5" />
+  </svg>
+);
 export const IconCheck = ({ className }: { className?: string }) => (
   <svg {...base} strokeWidth={3} className={className}>
     <path d="M5 12.5l4.5 4.5L19 7.5" />

@@ -47,7 +47,7 @@ export function MobileMenu() {
         aria-controls="menu-mobile"
         aria-label={open ? "Chiudi il menu" : "Apri il menu"}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 w-11 items-center justify-center rounded-sm border-2 border-fg text-fg"
+        className="flex h-11 w-11 items-center justify-center rounded-full text-fg"
       >
         <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" aria-hidden>
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

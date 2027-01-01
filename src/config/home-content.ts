@@ -6,6 +6,9 @@
  */
 export const AREA = "Milano e provincia";
 
+/** Dicitura in evidenza: il titolare non compra fuori zona e riceveva troppe richieste da altre regioni (2027-01-01). */
+export const AREA_ONLY = `Solo a ${AREA}`;
+
 /** Tempo di ricontatto confermato dal titolare. */
 export const RESPONSE_TIME = "24-48 ore";
 
@@ -14,7 +17,7 @@ export const HERO = {
   title: "La tua moto, la acquistiamo noi.",
   subtitle: "Niente annunci, niente ricerca di acquirenti. Raccontaci della tua moto e ricevi una nostra proposta d'acquisto.",
   cta: "Vendi la tua moto",
-  note: `Risposta entro ${RESPONSE_TIME} · ${AREA}`,
+  note: `Solo ${AREA} · Risposta entro ${RESPONSE_TIME}`,
 };
 
 export const WHO_BUYS = {
@@ -51,6 +54,7 @@ export const TRANSPARENCY: { q: string; answer: string | null }[] = [
 ];
 
 export const FAQ = [
+  { q: "Dove acquistate?", a: `Solo a ${AREA}. Se la moto si trova in un'altra zona non possiamo acquistarla.` },
   {
     q: "Come vendere la propria moto a Milano?",
     a: `Compili la scheda in pochi passaggi con i dati della moto e, se vuoi, le foto. Noi analizziamo le informazioni e ti ricontattiamo entro ${RESPONSE_TIME} con una proposta d'acquisto. Operiamo a ${AREA}.`,
@@ -68,5 +72,4 @@ export const FAQ = [
   { q: "Ricevo subito un importo?", a: "Dipende dai dati disponibili per la tua moto. Se bastano, alla fine del modulo vedi una prima valutazione; altrimenti ti ricontattiamo noi dopo aver controllato i dati. Preferiamo non darti un numero che poi cambia." },
   { q: "Dove e come si consegna la moto?", a: "Se raggiungiamo un accordo, definiamo insieme dove e come effettuare la consegna della moto." },
   { q: "Devo usare WhatsApp?", a: "No. Per inviare la richiesta ti basta il modulo del sito. Ci indichi tu come preferisci essere ricontattato." },
-  { q: "Dove operate?", a: `Per ora solo a ${AREA}.` },
 ];

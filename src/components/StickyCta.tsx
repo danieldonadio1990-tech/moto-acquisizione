@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { TrackedLink } from "./Track";
+import { AREA_ONLY } from "@/config/home-content";
 import { btnPrimary } from "./buttons";
 import { PhoneButton, WhatsAppButton } from "./ContactButtons";
 
@@ -39,6 +40,7 @@ export function StickyCta({ watchId, hideId }: { watchId: string; hideId: string
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
+      <p className="mb-2 text-center text-sm font-bold text-fg">{AREA_ONLY}</p>
       <div className="flex gap-2">
         <TrackedLink href="/valuta" event="cta_click" label="sticky" className={`${btnPrimary} min-w-0 flex-1 whitespace-nowrap px-4 max-[359px]:px-3 max-[359px]:text-sm`}>
           <span className="max-[359px]:hidden">Vendi la tua moto</span>

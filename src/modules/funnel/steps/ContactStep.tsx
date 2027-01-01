@@ -67,6 +67,7 @@ export function ContactStep({
         />
         <TextField
           label="Comune"
+          hint="Acquistiamo solo a Milano e provincia"
           list="comuni"
           autoComplete="address-level2"
           value={contact.city}
