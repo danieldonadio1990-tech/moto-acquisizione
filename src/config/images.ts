@@ -39,7 +39,7 @@ export type SiteImage = {
 
 export const IMAGES = {
   /** Hero desktop/tablet, cornice 4:3. 1600 x 1200 px. */
-  hero: { src: "/photos/garage-hero.webp", alt: "Sei scooter usati disposti su due file, neri, grigi e uno blu", width: 1600, height: 1200, focal: "50% 60%", own: true },
+  hero: { src: "/photos/garage-hero.webp", alt: "Sei scooter usati in fila, neri, grigi e uno blu", width: 1600, height: 1200, focal: "50% 60%", own: true },
   /** Hero smartphone (verticale, 4:5): scooter in basso, spazio libero in alto per il titolo. 1080 x 1350 px. */
   hero_mobile: { src: "/photos/garage-hero-mobile.webp", alt: "Quattro scooter usati: due neri, uno blu e uno grigio", width: 1080, height: 1350, focal: "50% 100%", own: true },
   /** Scooter singoli, verticali (4:5). 1200 x 1500 px. */

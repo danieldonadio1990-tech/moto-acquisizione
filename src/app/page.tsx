@@ -36,11 +36,11 @@ export default function Home() {
             del marchio e tre fatti confermati, stessa cornice, così il layout non cambia quando arriva la foto).
             Smartphone (chi arriva da Instagram): titolo in alto e scooter sotto. La riga vuota
             della griglia prende lo spazio che resta nello schermo del browser di Instagram, così pulsante e zona cadono nella prima schermata. */}
-        <section className="bg-night max-md:order-1">
+        <section className="overflow-x-clip bg-night max-md:order-1">
           <div className="mx-auto grid w-full max-w-6xl max-md:grid-cols-[minmax(0,1fr)] max-md:grid-rows-[auto_auto_clamp(190px,calc(100svh-64px-376px),400px)_auto_auto] md:grid-cols-[1fr_1.05fr] md:items-center md:gap-12 md:px-6 md:py-14 lg:gap-16 lg:px-8 lg:py-16">
             <figure className="relative min-w-0 max-md:col-start-1 max-md:row-start-1 max-md:row-end-4 max-md:h-0 max-md:min-h-full md:order-last">
               {heroPhoto ? (
-                <div className="w-full overflow-hidden max-md:h-full md:h-auto md:aspect-[4/3] md:rounded-3xl">
+                <div className="w-full overflow-hidden max-md:h-full md:relative md:-left-3 md:h-auto md:aspect-[4/3] md:w-[min(calc(100%+2.25rem+max(0px,(100vw-72rem)/2)),880px)] lg:-left-8 lg:w-[min(calc(100%+4rem+max(0px,(100vw-72rem)/2)),880px)] 2xl:left-9 2xl:w-[min(calc(100%-0.25rem+(100vw-72rem)/2),860px)]">
                   <ResponsivePhoto mobile="hero_mobile" desktop="hero" priority />
                   {/* smartphone: sfumature per la leggibilità del titolo e per unire la grafica al fondo scuro */}
                   <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(11_11_12/0.55)_0%,rgb(11_11_12/0.25)_40%,transparent_58%,transparent_90%,var(--color-night)_100%)] md:hidden" />
@@ -63,7 +63,7 @@ export default function Home() {
               )}
             </figure>
 
-            <div className="min-w-0 max-md:contents md:flex md:flex-col">
+            <div className="min-w-0 max-md:contents md:relative md:z-10 md:flex md:flex-col">
               <p className="relative col-start-1 row-start-1 mx-4 mt-5 flex w-fit items-center gap-1.5 rounded-full bg-plate py-2 pl-3 pr-4 text-base font-extrabold text-ink sm:mx-6 md:order-1 md:mx-0 md:mb-5 md:mt-0">
                 <IconPin className="h-5 w-5 shrink-0" />
                 {AREA_ONLY}
